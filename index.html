@@ -16,6 +16,7 @@
 <script src="territorio.js"></script>
 <script src="sello.js"></script>
 <script src="rnt.js"></script>
+<script src="perfiles.js?v=20261217"></script>
 <style>:root{
   --sq1:#e6f0d8; --sq2:#c4dca0; --sq3:#94b86a; --sq4:#5f8a36; --sq5:#355c1c; --nod:#e2e7e4; --vec:#eef2ef; --cafe1:#8a5a2b; --cafe2:#d8b98f; --sr1:#2a78d6; --sr2:#eb6834; --sr3:#1baf7a; --sr4:#eda100; --sr5:#e87ba4; --sr6:#008300; --sm1:#fde4d6; --sm2:#f8b896; --sm3:#ee8456; --sm4:#d4572a; --sm5:#9c3412; --vo1:#e4dcf3; --vo2:#a996d6; --vo3:#5b3fa6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -775,7 +776,7 @@ footer a{color:var(--leaf-bright)}
     <section class="obs-sec" aria-labelledby="h-stfaq">
       <div class="obs-h"><span class="eyebrow">Preguntas frecuentes</span><h2 id="h-stfaq">Lo que suelen preguntar</h2></div>
       <div class="st-faq">
-        <details><summary>¿Quién puede aspirar al sello?</summary><p>Los establecimientos y prestadores turísticos de Caldas: hoteles, posadas, fincas, restaurantes, agencias y operadores. Los municipios tienen su propia cartilla, la Huella Verde Territorial.</p></details>
+        <details><summary>¿Quién puede aspirar al sello?</summary><p>Los establecimientos y prestadores turísticos de Caldas: hoteles, posadas, fincas, restaurantes, agencias, operadores y guías de turismo. Cada tipo responde las preguntas que corresponden a su actividad. Los municipios tienen su propia cartilla, la Huella Verde Territorial.</p></details>
         <details><summary>¿Por qué el 80 %?</summary><p>Porque exige una gestión ambiental sólida en los seis módulos de la cartilla, sin pedir la perfección. Es una meta alcanzable con el plan de mejora que entrega la misma cartilla.</p></details>
         <details><summary>¿Reemplaza las normas técnicas de sostenibilidad?</summary><p>No. Es un reconocimiento regional de Corpocaldas. Las normas técnicas colombianas de sostenibilidad para el turismo (como la NTC 6503 para alojamientos) tienen su propia certificación con organismos acreditados por ONAC. El sello es un escalón que prepara para llegar a ellas.</p></details>
         <details><summary>¿Se puede perder?</summary><p>Sí. Si vence sin renovarse, si en una nueva verificación el puntaje baja del 80 % o si se usa el distintivo de forma indebida. Las causales quedarán en el reglamento.</p></details>
@@ -921,6 +922,7 @@ footer a{color:var(--leaf-bright)}
         <button type="button" data-f="E" aria-pressed="true">Huella Verde · establecimientos</button>
         <button type="button" data-f="T" aria-pressed="false">Huella Verde Territorial</button>
       </div>
+      <label class="f" id="gPerfilBox" style="min-width:220px">Tipo de prestador<select id="gPerfil"><option value="">Todos los prestadores</option><option value="aloj">Alojamientos y restaurantes</option><option value="oper">Agencias y operadores</option><option value="guia">Guías de turismo</option></select></label>
     </div>
     <div id="gLectura"></div>
     <div class="kpis" id="kpis"></div>
@@ -1100,7 +1102,7 @@ const INSTR={
 E:{id:"E",nombre:"Huella Verde",publico:"Establecimientos turísticos y empresas",
  escala:["No lo hacemos","En proceso","Sí, consolidado"],
  niveles:["Semilla Ambiental","En Camino Verde","Líder Ambiental","Referente Sostenible"],
- tipos:["Hotel","Posada","Finca turística","Alojamiento rural","Restaurante","Agencia de viajes","Operador turístico","Otra empresa privada"],
+ tipos:["Hotel","Posada","Finca turística","Alojamiento rural","Restaurante","Agencia de viajes","Operador turístico","Guía de turismo","Otra empresa privada"],
  modulos:[
  {k:"A",t:"Gestión del agua",w:20,d:"Consumo, calidad y vertimientos. Clave en la cuenca del río Chinchiná y afluentes del PCC.",q:[
   ["¿Miden o registran el consumo de agua mensualmente (metros cúbicos o litros)?","Sin medición no hay gestión. Revise las facturas de los últimos 12 meses o instale un medidor por área."],
@@ -1217,7 +1219,14 @@ function score(rec){
 }
 function levelOf(p){return p<30?0:p<60?1:p<85?2:3}
 function eff(rec,k){const ins=INSTR[rec.instrumento];let v=rec.respuestas?.[k];if(v===undefined||v===null||v==="")return null;v=+v;if(ins.soporte&&v===2&&!((rec.soportes||{})[k]||"").trim())v=1;return v}
-function qText(ins,m,i,tipo){const q=m.q[i];return (ins.id==="T"&&tipo==="Gobernación"&&q[3])?q[3]:q[0]}
+const HVP=window.HV_PERFILES||{porTipo:{},nombres:{aloj:"Todos"},intro:{}};
+function perfilOf(tipo){return HVP.porTipo[tipo]||"aloj"}
+function pv(ins,tipo){if(ins.id!=="E")return null;const p=perfilOf(tipo);return p==="aloj"?null:HVP[p]}
+function qText(ins,m,i,tipo){const q=m.q[i];const P=pv(ins,tipo);if(P&&P.q[qkey(m.k,i)])return P.q[qkey(m.k,i)][0];return (ins.id==="T"&&tipo==="Gobernación"&&q[3])?q[3]:q[0]}
+function qTip(ins,m,i,tipo){const P=pv(ins,tipo);if(P&&P.q[qkey(m.k,i)])return P.q[qkey(m.k,i)][1];return m.q[i][1]}
+function modDesc(ins,m,tipo){const P=pv(ins,tipo);return P&&P.d[m.k]?P.d[m.k]:m.d}
+function planOf(ins,tipo){const P=pv(ins,tipo);return P?P.plan:ins.plan}
+function alertasOf(ins,tipo){const P=pv(ins,tipo);return P?P.alertas:(ins.alertas||[])}
 const fmt=n=>(Math.round(n*10)/10).toLocaleString("es-CO");
 
 /* ---------- behaviour synthesis ---------- */
@@ -1225,7 +1234,7 @@ function synthesize(rec){
   const ins=INSTR[rec.instrumento], sc=score(rec);
   let n=[0,0,0]; const gaps=[], partial=[], strong=[];
   ins.modulos.forEach(m=>m.q.forEach((q,i)=>{const k=qkey(m.k,i);const v=eff(rec,k);if(v===null)return;n[v]++;
-    const item={k:m.k+"."+(i+1),t:qText(ins,m,i,rec.tipo),tip:q[1],m:m.k};
+    const item={k:m.k+"."+(i+1),t:qText(ins,m,i,rec.tipo),tip:qTip(ins,m,i,rec.tipo),m:m.k};
     (v===0?gaps:v===1?partial:strong).push(item)}));
   const tot=n[0]+n[1]+n[2]||1;
   const ranked=ins.modulos.map(m=>({...m,pct:sc.mods[m.k].pct})).sort((a,b)=>b.pct-a.pct);
@@ -1239,8 +1248,8 @@ function synthesize(rec){
   else if(s2>=.6&&spread<=30){perfil="Proactivo integral";desc=`Mantiene prácticas consolidadas en casi todas las dimensiones (${n[2]} de ${tot}) con un desempeño parejo entre módulos.`}
   else if(s2>=.45){perfil="Proactivo selectivo";desc=`Consolida su gestión en ${names(best)}, pero deja rezagado ${names(worst)}: la brecha entre su mejor y su peor módulo es de ${spread} puntos porcentuales.`}
   else {perfil="Mixto";desc=`Combina prácticas consolidadas (${n[2]}), en proceso (${n[1]}) y ausentes (${n[0]}) sin un patrón dominante; conviene priorizar por módulo.`}
-  const alerts=(ins.alertas||[]).filter(([m,i,th])=>{const v=eff(rec,qkey(m,i));return v!==null&&v<=th}).map(a=>a[3]);
-  const plan=ins.plan[sc.level];
+  const alerts=alertasOf(ins,rec.tipo).filter(([m,i,th])=>{const v=eff(rec,qkey(m,i));return v!==null&&v<=th}).map(a=>a[3]);
+  const plan=planOf(ins,rec.tipo)[sc.level];
   const recs=[];worst.concat(ranked.slice(-2)).forEach(m=>{(plan[m.k]||[]).forEach(a=>{if(recs.length<4&&!recs.some(x=>x.a===a))recs.push({m:m.k,t:m.t,a})})});
   const conducta=[
     `Obtiene ${fmt(sc.total)} puntos sobre 100, en el nivel ${ins.niveles[sc.level]}.`,
@@ -1396,17 +1405,17 @@ function buildForm(){
   <div class="fields" style="margin-top:14px">
    <label class="f">${cur==="E"?"Nombre del establecimiento":"Entidad territorial"}<input type="text" id="f-entidad" required></label>
    <label class="f">Municipio<input type="text" id="f-municipio"></label>
-   <label class="f">Tipo de ${cur==="E"?"establecimiento":"entidad"}<select id="f-tipo">${ins.tipos.map(t=>`<option>${t}</option>`).join("")}</select></label>
+   <label class="f">Tipo de ${cur==="E"?"prestador":"entidad"}<select id="f-tipo">${ins.tipos.map(t=>`<option>${t}</option>`).join("")}</select></label>
    <label class="f">Sector<select id="f-sector"><option>${cur==="E"?"Privado":"Público"}</option><option>${cur==="E"?"Público":"Privado"}</option><option>Mixto</option></select></label>
    ${cur==="T"?`<label class="f">Dependencia responsable<input type="text" id="f-dependencia"></label><label class="f">Vigencia evaluada<input type="text" id="f-vigencia" placeholder="2026"></label>`:""}
    <label class="f">Responsable / contacto<input type="text" id="f-responsable"></label>
    <label class="f">Fecha de aplicación<input type="date" id="f-fecha"></label>
   </div>
-  <p class="prog" style="margin-top:14px">Escala: 0 = ${ins.escala[0]} · 1 = ${ins.escala[1]} · 2 = ${ins.escala[2]}.${cur==="T"?" Regla de evidencia: una respuesta de 2 puntos sin soporte verificable se califica con 1 punto.":""}</p></div>`;
+  ${cur==="E"?`<p class="notice" id="perfilNote" style="margin:14px 0 0"></p>`:""}<p class="prog" style="margin-top:14px">Escala: 0 = ${ins.escala[0]} · 1 = ${ins.escala[1]} · 2 = ${ins.escala[2]}.${cur==="T"?" Regla de evidencia: una respuesta de 2 puntos sin soporte verificable se califica con 1 punto.":""}</p></div>`;
   ins.modulos.forEach(m=>{
-    h+=`<section class="module" id="mod-${m.k}"><header><span class="code">${m.k}</span><h3>${esc(m.t)}</h3><span class="w">Peso ${m.w} %</span><p>${esc(m.d)}</p></header>`;
+    h+=`<section class="module" id="mod-${m.k}"><header><span class="code">${m.k}</span><h3>${esc(m.t)}</h3><span class="w">Peso ${m.w} %</span><p data-md="${m.k}">${esc(m.d)}</p></header>`;
     m.q.forEach((q,i)=>{const k=qkey(m.k,i);
-      h+=`<div class="q" data-q="${k}"><span class="qc">${m.k}.${i+1}</span><span class="qt" data-qt="${k}">${esc(q[0])}</span><span class="tip">Consejo: ${esc(q[1])}</span>
+      h+=`<div class="q" data-q="${k}"><span class="qc">${m.k}.${i+1}</span><span class="qt" data-qt="${k}">${esc(q[0])}</span><span class="tip" data-qtip="${k}">Consejo: ${esc(q[1])}</span>
       <div class="opts" role="radiogroup" aria-label="${m.k}.${i+1}">${[0,1,2].map(v=>`<label class="opt"><input type="radio" name="${k}" value="${v}" id="r-${k}-${v}"><span><i>${v}</i>${esc(ins.escala[v])}</span></label>`).join("")}</div>
       ${ins.soporte?`<div class="sup"><input type="text" id="s-${k}" data-sup="${k}" placeholder="Soporte: ${esc(q[2])} (n.° o enlace)" aria-label="Soporte ${m.k}.${i+1}"></div>`:""}</div>`});
     h+=`</section>`;
@@ -1418,10 +1427,13 @@ function buildForm(){
    ${[1,2,3].map(i=>`<label class="f">Acción #${i}<input type="text" id="f-acc${i}"></label>`).join("")}
    <div class="suggest" id="suggest"></div></div></section>`;
   document.getElementById("formMain").innerHTML=h;
-  document.getElementById("f-tipo").addEventListener("change",swapGob);
+  document.getElementById("f-tipo").addEventListener("change",()=>{swapGob();liveUpdate()});
+  swapGob();
 }
-function swapGob(){if(cur!=="T")return;const ins=INSTR.T,tipo=document.getElementById("f-tipo").value;
-  ins.modulos.forEach(m=>m.q.forEach((q,i)=>{const el=document.querySelector(`[data-qt="${qkey(m.k,i)}"]`);if(el)el.textContent=qText(ins,m,i,tipo)}))}
+function swapGob(){const ins=INSTR[cur],tipo=document.getElementById("f-tipo").value;
+  ins.modulos.forEach(m=>{const d=document.querySelector(`[data-md="${m.k}"]`);if(d)d.textContent=modDesc(ins,m,tipo);
+    m.q.forEach((q,i)=>{const k=qkey(m.k,i),el=document.querySelector(`[data-qt="${k}"]`),tp=document.querySelector(`[data-qtip="${k}"]`);if(el)el.textContent=qText(ins,m,i,tipo);if(tp)tp.textContent="Consejo: "+qTip(ins,m,i,tipo)})});
+  const pn=document.getElementById("perfilNote");if(pn){const p=perfilOf(tipo);pn.innerHTML=`<b>Preguntas para ${esc(HVP.nombres[p]||"")}.</b> ${esc(HVP.intro[p]||"")}${p!=="aloj"?" Es una adaptación de la cartilla, con los mismos módulos y pesos, pendiente de validación de CORPOCALDAS.":""}`}}
 function readForm(){
   const ins=INSTR[cur],g=id=>(document.getElementById(id)?.value||"").trim();
   const rec={instrumento:cur,entidad:g("f-entidad"),municipio:g("f-municipio"),tipo:g("f-tipo"),sector:g("f-sector"),responsable:g("f-responsable"),fecha:g("f-fecha"),respuestas:{},soportes:{},acciones:[g("f-acc1"),g("f-acc2"),g("f-acc3")].filter(Boolean)};
@@ -1445,7 +1457,7 @@ function liveUpdate(){
   const lv=document.getElementById("liveLvl");lv.textContent=ins.niveles[sc.level];lv.style.setProperty("--c",LV_COLORS[sc.level]);
   document.getElementById("liveBars").innerHTML=ins.modulos.map(m=>`<div class="mbar"><b>${m.k}</b><div class="track" title="${esc(m.t)}"><i style="width:${sc.mods[m.k].pct}%"></i></div><span class="num">${sc.mods[m.k].sub}/10</span></div>`).join("");
   document.getElementById("liveProg").textContent=`${sc.answered} de 30 preguntas respondidas${sc.downgraded?` · ${sc.downgraded} sin soporte (cuentan 1)`:""}`;
-  const plan=ins.plan[sc.level];const weak=ins.modulos.map(m=>({k:m.k,p:sc.mods[m.k].pct})).sort((a,b)=>a.p-b.p).slice(0,3);
+  const plan=planOf(ins,rec.tipo)[sc.level];const weak=ins.modulos.map(m=>({k:m.k,p:sc.mods[m.k].pct})).sort((a,b)=>a.p-b.p).slice(0,3);
   document.getElementById("suggest").innerHTML=weak.flatMap(w=>plan[w.k].map(a=>`<button type="button" data-sg="${esc(a)}">${w.k} · ${esc(a)}</button>`)).join("");
   document.querySelectorAll("[data-sg]").forEach(b=>b.addEventListener("click",()=>{for(const i of [1,2,3]){const el=document.getElementById("f-acc"+i);if(!el.value){el.value=b.dataset.sg;break}}saveDraft()}));
   saveDraft();
@@ -1528,6 +1540,7 @@ function renderDetail(r){
     else if(e.target.id==="delYes"){try{await deleteRecord(r.id);selected=null}catch(err){z.innerHTML=`<p class="prog">No se pudo eliminar: ${esc(err&&err.message||"error")}</p>`}}
   });
 }
+function avgModsL(list){const o={};MODS.forEach(k=>o[k]=list.length?list.reduce((s,r)=>s+score(r).mods[k].pct,0)/list.length:0);return o}
 function avgMods(id){const list=records.filter(r=>r.instrumento===id);const o={};MODS.forEach(k=>o[k]=list.length?list.reduce((s,r)=>s+score(r).mods[k].pct,0)/list.length:0);return o}
 
 /* ---------- charts ---------- */
@@ -1544,12 +1557,14 @@ function radarSVG(ins,sc,avg){
   return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Radar de módulos">${g}</svg>`;
 }
 let gF="E";
-document.querySelectorAll("#gFilter button").forEach(b=>b.addEventListener("click",()=>{gF=b.dataset.f;document.querySelectorAll("#gFilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderCharts()}));
+let gP="";
+document.querySelectorAll("#gFilter button").forEach(b=>b.addEventListener("click",()=>{gF=b.dataset.f;document.querySelectorAll("#gFilter button").forEach(x=>x.setAttribute("aria-pressed",x===b));document.getElementById("gPerfilBox").hidden=gF!=="E";renderCharts()}));
+document.getElementById("gPerfil").addEventListener("change",e=>{gP=e.target.value;renderCharts()});
 function renderCharts(){
-  const ins=INSTR[gF],list=sorted(records.filter(r=>r.instrumento===gF)),scs=list.map(score);
+  const ins=INSTR[gF],list=sorted(records.filter(r=>r.instrumento===gF&&(gF!=="E"||!gP||perfilOf(r.tipo)===gP))),scs=list.map(score);
   const avg=scs.length?scs.reduce((s,x)=>s+x.total,0)/scs.length:0;
   const lvCount=[0,0,0,0];scs.forEach(s=>lvCount[s.level]++);
-  const modAvg=avgMods(gF);const worstM=ins.modulos.slice().sort((a,b)=>modAvg[a.k]-modAvg[b.k])[0];
+  const modAvg=avgModsL(list);const worstM=ins.modulos.slice().sort((a,b)=>modAvg[a.k]-modAvg[b.k])[0];
   document.getElementById("kpis").innerHTML=`
    <div class="kpi"><span>Cartillas</span><b class="num">${list.length}</b><small>${esc(ins.nombre)}</small></div>
    <div class="kpi"><span>Puntaje promedio</span><b class="num">${list.length?fmt(avg):"–"}</b><small>${list.length?esc(ins.niveles[levelOf(avg)]):"sin datos"}</small></div>
@@ -1599,12 +1614,15 @@ function levelSVG(ins,c){
     g+=`<text x="${L-10}" y="${y+rowH/2+4}" text-anchor="end" class="ink">${esc(n)}</text><rect x="${L}" y="${y+8}" width="${Math.max(c[i]?4:0,w)}" height="${rowH-16}" rx="4" fill="${LV_COLORS[i]}" data-tip="${esc(n)}: ${c[i]} entidad(es)"/><text x="${L+w+8}" y="${y+rowH/2+4}" class="ink">${c[i]}</text>`});
   return `<svg viewBox="0 0 ${W} ${8+4*rowH}" role="img" aria-label="Distribución de niveles">${g}</svg>`;
 }
+function qGroups(ins,list){if(ins.id!=="E")return [{p:null,list}];const g={};list.forEach(r=>{const p=perfilOf(r.tipo);(g[p]=g[p]||[]).push(r)});return Object.keys(g).map(p=>({p,list:g[p]}))}
 function qDistSVG(ins,list){
+  const G=qGroups(ins,list);if(G.length>1)return `<p class="sub">Cada tipo de prestador responde preguntas distintas. Elija un tipo de prestador en el filtro de arriba para ver sus 30 preguntas.</p>`;
+  const tipo=ins.id==="E"&&list[0]?list[0].tipo:undefined;
   const W=760,L=50,R=10,rowH=20,top=8;let g="",i=0;
   ins.modulos.forEach(m=>m.q.forEach((q,qi)=>{const k=qkey(m.k,qi);const c=[0,0,0];let n=0;list.forEach(r=>{const v=eff(r,k);if(v!==null){c[v]++;n++}});
     const y=top+i*rowH;let x=L;const tw=W-L-R;
     g+=`<text x="${L-8}" y="${y+rowH/2+4}" text-anchor="end" class="${qi===0?"ink":""}">${m.k}.${qi+1}</text>`;
-    [0,1,2].forEach(v=>{const w=n?tw*c[v]/n:0;if(w>0){g+=`<rect x="${x+ (x>L?1:0)}" y="${y+3}" width="${Math.max(0,w-(x>L?1:0)-(v<2?1:0))}" height="${rowH-6}" rx="3" fill="${["var(--clay)","var(--gray-mid)","var(--leaf)"][v]}" data-tip="${esc(m.k+"."+(qi+1)+" "+qText(ins,m,qi))} — ${ins.escala[v]}: ${c[v]} de ${n}"/>`;x+=w}});
+    [0,1,2].forEach(v=>{const w=n?tw*c[v]/n:0;if(w>0){g+=`<rect x="${x+ (x>L?1:0)}" y="${y+3}" width="${Math.max(0,w-(x>L?1:0)-(v<2?1:0))}" height="${rowH-6}" rx="3" fill="${["var(--clay)","var(--gray-mid)","var(--leaf)"][v]}" data-tip="${esc(m.k+"."+(qi+1)+" "+qText(ins,m,qi,tipo))} — ${ins.escala[v]}: ${c[v]} de ${n}"/>`;x+=w}});
     i++}));
   return `<svg viewBox="0 0 ${W} ${top+i*rowH+6}" role="img" aria-label="Distribución de respuestas por pregunta" style="min-width:560px">${g}</svg>`;
 }
@@ -1613,7 +1631,7 @@ function qDistSVG(ins,list){
 function renderSynth(){
   document.getElementById("synth3").innerHTML=`
    <article class="card"><span class="eyebrow">Cartilla 1 · Instrumento base</span><h3>Huella Verde · establecimientos</h3>
-    <p>Guía de CORPOCALDAS (v1.0, 2025) para hoteles, posadas, fincas, restaurantes, agencias y operadores del departamento. Seis módulos con pesos 20-20-20-15-15-10, escala 0-1-2 y cuatro niveles: Semilla, En Camino Verde, Líder y Referente.</p>
+    <p>Guía de CORPOCALDAS (v1.0, 2025) para hoteles, posadas, fincas, restaurantes, agencias, operadores y guías del departamento. Seis módulos con pesos 20-20-20-15-15-10, escala 0-1-2 y cuatro niveles: Semilla, En Camino Verde, Líder y Referente. Las preguntas cambian según el tipo de prestador: alojamientos y restaurantes; agencias y operadores; y guías de turismo.</p>
     <ul><li>Se basa en ISO 14001, GRI 300 y NTS-TS 002.</li><li>Referentes: Hacienda Venecia, Parque Arví, CST Costa Rica.</li><li>Recomienda repetirla cada 6 meses con un plan de 3 acciones a 30 días.</li></ul>
     <p class="muted">Aportada diligenciada por Hacienda Charrascal · Fogón de Palo (Manizales, 6 de octubre de 2026).</p></article>
    <article class="card"><span class="eyebrow">Cartilla 2 · Caso diligenciado</span><h3>Cartilla ambiental diligenciada</h3>
@@ -1629,7 +1647,7 @@ function renderSynth(){
   let common=[],html=`<span class="eyebrow">Síntesis de los datos guardados</span>`;
   if(E.length){
     const ins=INSTR.E,avg=avgMods("E");
-    const qAvg=[];ins.modulos.forEach(m=>m.q.forEach((q,i)=>{const k=qkey(m.k,i);const vals=E.map(r=>eff(r,k)).filter(v=>v!==null);if(vals.length)qAvg.push({k:m.k+"."+(i+1),t:q[0],v:vals.reduce((a,b)=>a+b,0)/vals.length})}));
+    const qAvg=[];qGroups(ins,E).forEach(gr=>{const tipo=gr.list[0]&&gr.list[0].tipo;ins.modulos.forEach(m=>m.q.forEach((q,i)=>{const k=qkey(m.k,i);const vals=gr.list.map(r=>eff(r,k)).filter(v=>v!==null);if(vals.length)qAvg.push({k:m.k+"."+(i+1),t:qText(ins,m,i,tipo),v:vals.reduce((a,b)=>a+b,0)/vals.length})}))});
     common=qAvg.filter(q=>q.v<=1).sort((a,b)=>a.v-b.v);
     const ranked=ins.modulos.slice().sort((a,b)=>avg[b.k]-avg[a.k]);
     const sc=E.map(score),mean=sc.reduce((s,x)=>s+x.total,0)/sc.length;
@@ -1698,7 +1716,7 @@ function lecturaHTML(ins,list,id){
     ${n<5?`<p class="lect-note"><b>Piloto en curso.</b> Con menos de 5 cartillas, estos resultados son indicativos y pueden cambiar con cada nueva autoevaluación.</p>`:""}</div>`;
 }
 function practicasHTML(ins,list){
-  const q=[];ins.modulos.forEach(m=>m.q.forEach((x,i)=>{const k=qkey(m.k,i);const v=list.map(r=>eff(r,k)).filter(v=>v!==null);if(v.length)q.push({k:m.k+"."+(i+1),m:m.t,t:x[0],v:v.reduce((a,b)=>a+b,0)/v.length})}));
+  const q=[],G=qGroups(ins,list);G.forEach(gr=>{const tipo=gr.list[0]&&gr.list[0].tipo,lab=G.length>1&&gr.p?" · "+(HVP.nombres[gr.p]||""):"";ins.modulos.forEach(m=>m.q.forEach((x,i)=>{const k=qkey(m.k,i);const v=gr.list.map(r=>eff(r,k)).filter(v=>v!==null);if(v.length)q.push({k:m.k+"."+(i+1),m:m.t+lab,t:qText(ins,m,i,tipo),v:v.reduce((a,b)=>a+b,0)/v.length})}))});
   const top=q.slice().sort((a,b)=>b.v-a.v).slice(0,5),low=q.slice().sort((a,b)=>a.v-b.v).slice(0,5);
   const li=x=>`<li><span class="pr-v" style="--p:${x.v/2*100}%"></span><div><strong>${esc(x.t)}</strong><small>${esc(x.m)} · ${x.k}</small></div></li>`;
   return `<div class="prac"><div><h4 class="ok">Lo que más se practica</h4><ol>${top.map(li).join("")}</ol></div><div><h4 class="bad">Lo que menos se practica</h4><ol>${low.map(li).join("")}</ol></div></div>`;
