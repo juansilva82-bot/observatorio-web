@@ -194,6 +194,10 @@ section.band.alt{background:var(--surface)}
 .mp .bub.cand circle{fill:var(--surface)!important;stroke:var(--ink);stroke-width:2.5}.mp .bub.cand text{fill:var(--ink)!important}.mp .bub:not(.cand) circle{fill:var(--ink)}.mp .bub:not(.cand) text{fill:var(--bg)}
 .mp-lg .bk{width:14px!important;height:14px!important;border-radius:50%!important;background:var(--ink)!important}.mp-lg .bk.cand{background:var(--surface)!important;border:2.5px solid var(--ink);box-sizing:border-box}
 .st-home{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border-left:6px solid var(--leaf)}
+.cat-tab{width:100%;border-collapse:collapse;font-size:15px}.cat-tab th,.cat-tab td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}.cat-tab th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.cat-tab td:first-child{font-weight:700;white-space:nowrap}.cat-tab i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--c)}
+.cat-ref{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}.cat-ref .card{display:grid;gap:10px}.cat-ref ul{margin:0;padding-left:20px;display:grid;gap:8px}.cat-ref small{color:var(--muted)}.cat-ref small a{color:inherit}
+.cat-brand{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center}.cat-brand img{width:220px;height:auto;border-radius:14px;background:#fff}.cat-brand ul{margin:0;padding-left:20px;display:grid;gap:8px}
+@media (max-width:900px){.cat-ref,.cat-brand{grid-template-columns:1fr}}
 .st-hero{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center}
 .st-emb{display:grid;gap:8px;justify-items:center}.st-emb img{width:100%;max-width:220px;height:auto;filter:drop-shadow(0 8px 20px rgba(0,0,0,.2))}.st-emb small{font-size:12px;color:var(--muted);text-align:center}
 .st-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.st-facts .card{display:grid;gap:8px;align-content:start;border-top:5px solid var(--leaf)}.st-facts h3{font-size:19px;margin:0}.st-facts p{margin:0;font-size:15px;color:var(--muted)}
@@ -539,7 +543,7 @@ footer a{color:var(--leaf-bright)}
       <a href="#cifras" data-r="cifras">Indicadores</a>
       <a href="#atractivos" data-r="atractivos">Atractivos</a>
       <a href="#mapa" data-r="mapa">Mapa</a>
-      <a href="#sello" data-r="sello">Sello 2027</a>
+      <a href="#sello" data-r="sello">Categorización</a>
       <a href="#observatorio" data-r="observatorio">El Observatorio</a>
       <a href="#aprende" data-r="aprende">Aprende</a>
     </nav>
@@ -589,9 +593,9 @@ footer a{color:var(--leaf-bright)}
     </div>
   </section>
 
-  <section class="band" style="padding-block:28px 0"><div class="wrap"><div class="card st-home"><img src="img/sello-tsc-240.webp" width="96" height="96" alt="" loading="lazy"><div style="display:grid;gap:6px"><span class="soon">2027</span><h3 style="margin:0">Sello Turismo Sostenible Caldas</h3><p style="margin:0">Corpocaldas reconocerá a los establecimientos que logren el <b>80 %</b> verificado en la cartilla Huella Verde, con promoción, acompañamiento técnico y prelación en convocatorias.</p></div><a class="btn" href="#sello">Conocer el sello</a></div></div></section>
+  <section class="band" style="padding-block:28px 0"><div class="wrap"><div class="card st-home"><img src="img/sello-tsc-240.webp" width="96" height="96" alt="" loading="lazy"><div style="display:grid;gap:6px"><span class="soon">2027</span><h3 style="margin:0">Categorización ambiental turística de Caldas</h3><p style="margin:0">Desde 2027, Corpocaldas ubicará a cada prestador en una categoría ambiental verificada, con criterios propios para alojamientos, operadores y guías. Inspirada en el modelo de Costa Rica y articulada con la marca <b>Caldas es Natural</b>.</p></div><a class="btn" href="#sello">Conocer la categorización</a></div></div></section>
   <section class="band" style="padding-block:28px"><div class="wrap"><div class="card" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center">
-    <div style="display:grid;gap:6px"><span class="soon">Nuevo</span><h3 style="margin:0">Caldas en el mapa</h3><p style="margin:0">Atractivos, áreas protegidas, patrimonio, subregiones, sismo, volcán y establecimientos Huella Verde, municipio por municipio. <span class="muted">Próximamente: informe personal descargable, sello verificable con código QR, alertas para el turista y datos abiertos.</span></p></div>
+    <div style="display:grid;gap:6px"><span class="soon">Nuevo</span><h3 style="margin:0">Caldas en el mapa</h3><p style="margin:0">Atractivos, áreas protegidas, patrimonio, subregiones, sismo, volcán y establecimientos Huella Verde, municipio por municipio. <span class="muted">Próximamente: informe personal descargable, categoría ambiental verificable con código QR, alertas para el turista y datos abiertos.</span></p></div>
     <a class="btn" href="#mapa">Ver el mapa</a></div></div></section>
   <section class="band gallery-band">
     <div class="wrap" style="display:grid;gap:24px">
@@ -723,40 +727,87 @@ footer a{color:var(--leaf-bright)}
   <div class="vhead" style="--vimg:url(img/at-palma-v2-720.jpg)"><div class="wrap">
     <span class="corpo-badge"><img src="img/corpocaldas.png" alt="Corpocaldas" width="82" height="56"></span>
     <span class="eyebrow">A partir de 2027</span>
-    <h1>Sello Turismo Sostenible Caldas</h1>
-    <p>El reconocimiento de Corpocaldas a los establecimientos turísticos que demuestran, con evidencias, una buena gestión ambiental. Se obtiene con el 80 % o más en la cartilla Huella Verde.</p>
+    <h1>Categorización ambiental turística de Caldas</h1>
+    <p>Un sistema local que ubica a cada prestador turístico, según su tipo, en una categoría ambiental verificada por Corpocaldas. Las categorías más altas reciben el distintivo Turismo Sostenible Caldas, y el sistema se articulará con la marca Caldas es Natural.</p>
   </div></div>
   <div class="wrap obs-body">
     <section class="st-hero">
-      <div class="st-emb"><img src="img/sello-tsc-480.webp" srcset="img/sello-tsc-240.webp 240w, img/sello-tsc-480.webp 480w" sizes="220px" width="220" height="220" alt="Distintivo del Sello Turismo Sostenible Caldas de Corpocaldas"><small>Distintivo del sello · Corpocaldas</small></div>
+      <div class="st-emb"><img src="img/sello-tsc-480.webp" srcset="img/sello-tsc-240.webp 240w, img/sello-tsc-480.webp 480w" sizes="220px" width="220" height="220" alt="Distintivo Turismo Sostenible Caldas de Corpocaldas"><small>Distintivo de categoría · Corpocaldas</small></div>
       <div class="st-facts">
-        <div class="card"><span class="eyebrow">Quién lo otorga</span><h3>La Dirección General de Corpocaldas</h3><p>Mediante resolución, después de que el equipo técnico de Corpocaldas verifica en campo las evidencias del establecimiento.</p></div>
-        <div class="card"><span class="eyebrow">Requisito</span><h3>80 % o más en la cartilla</h3><p>El puntaje total de la cartilla Huella Verde, ya verificado. Equivale a la parte alta del nivel Líder Ambiental y al nivel Referente Sostenible.</p></div>
-        <div class="card"><span class="eyebrow">Vigencia</span><h3>Un año, renovable</h3><p>Para renovarlo, el establecimiento actualiza su cartilla y demuestra que mantiene o mejora su puntaje.</p></div>
+        <div class="card"><span class="eyebrow">Quién categoriza</span><h3>La Dirección General de Corpocaldas</h3><p>Mediante resolución, después de que el equipo técnico de Corpocaldas verifica en campo las evidencias del prestador.</p></div>
+        <div class="card"><span class="eyebrow">Con qué criterios</span><h3>Los de su tipo de prestador</h3><p>Alojamientos y restaurantes, agencias y operadores, y guías responden criterios distintos, con los mismos seis módulos y la misma escala.</p></div>
+        <div class="card"><span class="eyebrow">Vigencia</span><h3>Un año, renovable</h3><p>Para renovar su categoría, el prestador actualiza la cartilla y demuestra que mantiene o mejora su puntaje.</p></div>
+      </div>
+    </section>
+
+    <section class="obs-sec" aria-labelledby="h-catcat">
+      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
+      <div class="card scroll" style="padding:0"><table class="cat-tab">
+        <thead><tr><th>Categoría</th><th>Puntaje verificado</th><th>Qué significa</th></tr></thead>
+        <tbody>
+          <tr><td><i style="--c:var(--lv0)"></i>Semilla Ambiental</td><td>0 a 29 %</td><td>Empieza su gestión ambiental. Recibe un plan de mejora y acompañamiento.</td></tr>
+          <tr><td><i style="--c:var(--lv1)"></i>En Camino Verde</td><td>30 a 59 %</td><td>Tiene prácticas iniciadas que aún debe consolidar y documentar.</td></tr>
+          <tr><td><i style="--c:var(--lv2)"></i>Líder Ambiental</td><td>60 a 84 %</td><td>Gestión sólida en la mayoría de los módulos. Desde 80 %, recibe el distintivo.</td></tr>
+          <tr><td><i style="--c:var(--lv3)"></i>Referente Sostenible</td><td>85 a 100 %</td><td>Gestión ejemplar, con distintivo, y referente para otros prestadores del departamento.</td></tr>
+        </tbody></table></div>
+    </section>
+
+    <section class="obs-sec" aria-labelledby="h-catcr">
+      <div class="obs-h"><span class="eyebrow">El referente</span><h2 id="h-catcr">Costa Rica: categorizar para ser destino sostenible</h2><p class="muted">El modelo que inspira a Caldas cumple 30 años y es uno de los más reconocidos del mundo.</p></div>
+      <div class="cat-ref">
+        <div class="card"><h3 style="margin:0">El Certificado para la Sostenibilidad Turística (CST)</h3>
+          <ul>
+            <li>Lo creó el Instituto Costarricense de Turismo en 1996 para diferenciar a las empresas según qué tanto se acerca su operación a un modelo de sostenibilidad. Es voluntario.</li>
+            <li>Tiene un estándar por categoría de empresa: hospedaje, tour operación, gastronomía, transporte, rentadoras de vehículos, áreas protegidas y municipalidades, entre otras. Cada categoría responde las preguntas que le aplican.</li>
+            <li>Hoy tiene dos niveles: <b>Básico</b>, que exige el 100 % de los indicadores obligatorios, y <b>Élite</b>, que suma mejora continua e impacto en la comunidad y el entorno.</li>
+            <li>Sus criterios están reconocidos por el Consejo Global de Turismo Sostenible (GSTC) desde 2020.</li>
+          </ul>
+          <small>Fuentes: <a href="https://www.redalyc.org/journal/881/88165873008/88165873008.pdf" target="_blank" rel="noopener">Molina-Murillo, Redalyc</a> · <a href="https://turismo-sostenible.co.cr/images/PDF/Estandar_por_categorias/ESTANDAR_POR_CATEGORIA_HOSPEDAJE.pdf" target="_blank" rel="noopener">ICT, Estándar CST por categoría</a> · <a href="https://www.turismo-sostenible.co.cr/images/PDF/ALCANCE-N-185-A-LA-GACETA-N-215-de-la-fecha-15-11-2024-Estandar-CST.pdf" target="_blank" rel="noopener">ICT, Estándar CST 2024</a> · <a href="https://delfino.cr/2025/09/ict-celebra-version-remozada-y-nueva-imagen-de-la-certificacion-de-sostenibilidad-turistica" target="_blank" rel="noopener">Delfino, sept. 2025</a></small></div>
+        <div class="card"><h3 style="margin:0">Lo que Caldas toma del modelo</h3>
+          <ul>
+            <li><b>Criterios por tipo de prestador.</b> Un hotel, un operador y un guía no se miden igual.</li>
+            <li><b>Categorías, no solo un sello.</b> Todos los prestadores tienen una categoría y una ruta para subir.</li>
+            <li><b>Verificación pública.</b> La autoridad ambiental verifica y el resultado se publica.</li>
+            <li><b>Unido a la marca del destino.</b> En Costa Rica, 92 empresas con CST llevan además el distintivo de la marca país esencial COSTA RICA.</li>
+          </ul>
+          <small>Fuente de la cifra: <a href="https://delfino.cr/2025/09/ict-celebra-version-remozada-y-nueva-imagen-de-la-certificacion-de-sostenibilidad-turistica" target="_blank" rel="noopener">Delfino, sept. 2025</a></small></div>
+      </div>
+    </section>
+
+    <section class="obs-sec" aria-labelledby="h-catcen">
+      <div class="obs-h"><span class="eyebrow">La marca del destino</span><h2 id="h-catcen">Articulada con Caldas es Natural</h2></div>
+      <div class="card cat-brand"><img src="img/caldas-es-natural.jpg" width="300" height="168" alt="Logotipo de la marca Caldas es Natural">
+        <div style="display:grid;gap:10px"><p style="margin:0">El desarrollo del sistema local de categorización ambiental se articulará con la marca <b>Caldas es Natural</b>, para que la promesa de un destino natural se respalde con gestión ambiental verificada.</p>
+          <ul>
+            <li>La categoría ambiental será la puerta de entrada de los prestadores a la promoción de la marca.</li>
+            <li>Los prestadores categorizados podrán mostrar su categoría junto a la marca en sus canales y en las ferias.</li>
+            <li>El Observatorio publicará cuántos prestadores categorizados tiene cada municipio, como indicador de la marca.</li>
+          </ul>
+          <p class="muted" style="margin:0;font-size:14px">Las condiciones de uso conjunto se definirán con la Gobernación de Caldas y Corpocaldas en el reglamento de 2027.</p></div>
       </div>
     </section>
 
     <section class="obs-sec st-live" aria-labelledby="h-stlive">
-      <div class="obs-h"><span class="eyebrow">Hoy</span><h2 id="h-stlive">¿Quiénes podrían recibirlo?</h2><p class="muted">Se calcula en vivo con las cartillas diligenciadas en el Observatorio. Ser candidato no es tener el sello: falta la verificación de Corpocaldas.</p></div>
+      <div class="obs-h"><span class="eyebrow">Hoy</span><h2 id="h-stlive">¿Quiénes podrían recibir el distintivo?</h2><p class="muted">Se calcula en vivo con las cartillas diligenciadas en el Observatorio. Ser candidato no es tener la categoría confirmada: falta la verificación de Corpocaldas.</p></div>
       <div class="kpis" id="stKpis"></div>
       <div class="st-cands" id="stCands"></div>
     </section>
 
     <section class="obs-sec" aria-labelledby="h-stpasos">
-      <div class="obs-h"><span class="eyebrow">Cómo se obtiene</span><h2 id="h-stpasos">Cinco pasos, del autodiagnóstico al sello</h2></div>
+      <div class="obs-h"><span class="eyebrow">Cómo se obtiene</span><h2 id="h-stpasos">Cinco pasos, del autodiagnóstico a la categoría</h2></div>
       <ol class="st-steps">
-        <li><b>1</b><div><strong>Autodiagnóstico en línea</strong><span>El establecimiento diligencia la cartilla Huella Verde en este sitio y obtiene su puntaje y su nivel al instante.</span></div><a class="btn small" href="#evaluar">Empezar</a></li>
-        <li><b>2</b><div><strong>Plan de mejora</strong><span>Si el puntaje está por debajo del 80 %, aplica las acciones que le propone la cartilla y la vuelve a diligenciar. Corpocaldas lo acompaña.</span></div></li>
-        <li><b>3</b><div><strong>Solicitud de verificación</strong><span>Con 80 % o más, pide la visita y reúne las evidencias: facturas de agua y energía, registros de residuos, soportes de compras y de trabajo con la comunidad.</span></div></li>
-        <li><b>4</b><div><strong>Verificación en campo</strong><span>El equipo técnico de Corpocaldas visita el establecimiento y confirma las respuestas con las evidencias. Si alguna no se sostiene, el puntaje se ajusta.</span></div></li>
-        <li><b>5</b><div><strong>Otorgamiento</strong><span>Con el puntaje verificado en 80 % o más, la Dirección General de Corpocaldas otorga el sello por resolución. El establecimiento recibe su distintivo con código QR y aparece en el mapa y en el muro.</span></div></li>
+        <li><b>1</b><div><strong>Autodiagnóstico en línea</strong><span>El prestador elige su tipo, diligencia la cartilla Huella Verde en este sitio y obtiene su puntaje y su categoría preliminar al instante.</span></div><a class="btn small" href="#evaluar">Empezar</a></li>
+        <li><b>2</b><div><strong>Plan de mejora</strong><span>Aplica las acciones que le propone la cartilla para subir de categoría y la vuelve a diligenciar. Corpocaldas lo acompaña.</span></div></li>
+        <li><b>3</b><div><strong>Solicitud de verificación</strong><span>Pide la visita y reúne las evidencias de su tipo de prestador: facturas, registros de residuos o de recorridos, soportes de proveedores y de trabajo con la comunidad.</span></div></li>
+        <li><b>4</b><div><strong>Verificación en campo</strong><span>El equipo técnico de Corpocaldas visita al prestador y confirma las respuestas con las evidencias. Si alguna no se sostiene, el puntaje se ajusta.</span></div></li>
+        <li><b>5</b><div><strong>Categorización</strong><span>La Dirección General de Corpocaldas asigna la categoría por resolución. Con 80 % o más, el prestador recibe además el distintivo con código QR y aparece en el mapa y en el muro.</span></div></li>
       </ol>
     </section>
 
     <section class="obs-sec" aria-labelledby="h-stben">
-      <div class="obs-h"><span class="eyebrow">Qué gana el establecimiento</span><h2 id="h-stben">Tres beneficios concretos</h2></div>
+      <div class="obs-h"><span class="eyebrow">Qué gana el establecimiento</span><h2 id="h-stben">Tres beneficios de estar categorizado</h2></div>
       <div class="st-ben">
-        <div class="card"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18h3v-4.5"/></svg></span><h3>Promoción</h3><p>Visibilidad en el Observatorio, el mapa y el muro, y en las acciones de promoción de Caldas como destino sostenible que adelanten Corpocaldas y sus aliados.</p></div>
+        <div class="card"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11l15-6v14L3 13z"/><path d="M7 12.5V18h3v-4.5"/></svg></span><h3>Promoción</h3><p>Visibilidad en el Observatorio, el mapa y el muro, y en la promoción de la marca Caldas es Natural y de las acciones de Corpocaldas y sus aliados.</p></div>
         <div class="card"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4-8 4-8-4z"/><path d="M6 9v5c0 2 3 3.5 6 3.5s6-1.5 6-3.5V9"/></svg></span><h3>Acompañamiento técnico</h3><p>Asesoría de Corpocaldas para seguir mejorando en agua, energía, residuos, biodiversidad, compras y comunidad, y para prepararse para las normas técnicas de sostenibilidad del turismo.</p></div>
         <div class="card"><span class="st-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9l2 2 4-4"/><path d="M9 15h6"/></svg></span><h3>Prelación en convocatorias</h3><p>Prioridad en las convocatorias, estímulos y proyectos de Corpocaldas relacionados con el turismo y la gestión ambiental, en los términos que fije cada convocatoria.</p></div>
       </div>
@@ -765,26 +816,26 @@ footer a{color:var(--leaf-bright)}
     <section class="obs-sec" aria-labelledby="h-stcal">
       <div class="obs-h"><span class="eyebrow">Calendario propuesto</span><h2 id="h-stcal">Así arrancaría en 2027</h2><p class="muted">Fechas indicativas, sujetas a la aprobación de Corpocaldas y de la Mesa de Gobernanza Ambiental Turística.</p></div>
       <ol class="ruta">
-        <li class="now"><b>Reglamento del sello</b><span>Enero–febrero</span><p>Resolución de la Dirección General con requisitos, verificación, vigencia, uso del distintivo y causales de retiro.</p></li>
+        <li class="now"><b>Reglamento de la categorización</b><span>Enero–febrero</span><p>Resolución de la Dirección General con criterios por tipo de prestador, verificación, vigencia, uso del distintivo, articulación con Caldas es Natural y causales de retiro.</p></li>
         <li><b>Lanzamiento y convocatoria</b><span>Marzo</span><p>Presentación pública e invitación a los prestadores turísticos de las seis subregiones.</p></li>
-        <li><b>Primeras verificaciones</b><span>Abril–junio</span><p>Visitas a los establecimientos con 80 % o más en la cartilla.</p></li>
-        <li><b>Primera entrega de sellos</b><span>Julio</span><p>Acto público de entrega y publicación en el Observatorio.</p></li>
-        <li><b>Balance del primer año</b><span>Diciembre</span><p>Reporte de sellos otorgados y de la mejora ambiental lograda, en el reporte anual de turismo sostenible.</p></li>
+        <li><b>Primeras verificaciones</b><span>Abril–junio</span><p>Visitas a los primeros prestadores que soliciten su categoría, empezando por quienes tienen 80 % o más.</p></li>
+        <li><b>Primeras categorías y distintivos</b><span>Julio</span><p>Acto público con la marca Caldas es Natural y publicación en el Observatorio.</p></li>
+        <li><b>Balance del primer año</b><span>Diciembre</span><p>Reporte de prestadores categorizados por municipio y de la mejora ambiental lograda, en el reporte anual de turismo sostenible.</p></li>
       </ol>
     </section>
 
     <section class="obs-sec" aria-labelledby="h-stfaq">
       <div class="obs-h"><span class="eyebrow">Preguntas frecuentes</span><h2 id="h-stfaq">Lo que suelen preguntar</h2></div>
       <div class="st-faq">
-        <details><summary>¿Quién puede aspirar al sello?</summary><p>Los establecimientos y prestadores turísticos de Caldas: hoteles, posadas, fincas, restaurantes, agencias, operadores y guías de turismo. Cada tipo responde las preguntas que corresponden a su actividad. Los municipios tienen su propia cartilla, la Huella Verde Territorial.</p></details>
-        <details><summary>¿Por qué el 80 %?</summary><p>Porque exige una gestión ambiental sólida en los seis módulos de la cartilla, sin pedir la perfección. Es una meta alcanzable con el plan de mejora que entrega la misma cartilla.</p></details>
-        <details><summary>¿Reemplaza las normas técnicas de sostenibilidad?</summary><p>No. Es un reconocimiento regional de Corpocaldas. Las normas técnicas colombianas de sostenibilidad para el turismo (como la NTC 6503 para alojamientos) tienen su propia certificación con organismos acreditados por ONAC. El sello es un escalón que prepara para llegar a ellas.</p></details>
-        <details><summary>¿Se puede perder?</summary><p>Sí. Si vence sin renovarse, si en una nueva verificación el puntaje baja del 80 % o si se usa el distintivo de forma indebida. Las causales quedarán en el reglamento.</p></details>
-        <details><summary>¿Cómo sabe el turista que el sello es real?</summary><p>Cada distintivo tendrá un código QR que lleva a este Observatorio, donde aparecen el establecimiento, su municipio, la resolución y la fecha de vencimiento.</p></details>
+        <details><summary>¿Quién puede ser categorizado?</summary><p>Los establecimientos y prestadores turísticos de Caldas: hoteles, posadas, fincas, restaurantes, agencias, operadores y guías de turismo. Cada tipo responde las preguntas que corresponden a su actividad. Los municipios tienen su propia cartilla, la Huella Verde Territorial.</p></details>
+        <details><summary>¿Por qué el distintivo se da desde el 80 %?</summary><p>Porque exige una gestión ambiental sólida en los seis módulos de la cartilla, sin pedir la perfección. Es una meta alcanzable con el plan de mejora que entrega la misma cartilla.</p></details>
+        <details><summary>¿Reemplaza las normas técnicas de sostenibilidad?</summary><p>No. Es una categorización regional de Corpocaldas. Las normas técnicas colombianas de sostenibilidad para el turismo (como la NTC 6503 para alojamientos) tienen su propia certificación con organismos acreditados por ONAC. La categorización es un escalón que prepara para llegar a ellas.</p></details>
+        <details><summary>¿Se puede bajar de categoría?</summary><p>Sí. Si vence sin renovarse, si en una nueva verificación el puntaje baja o si se usa el distintivo de forma indebida. Las causales quedarán en el reglamento.</p></details>
+        <details><summary>¿Cómo sabe el turista que la categoría es real?</summary><p>Cada distintivo tendrá un código QR que lleva a este Observatorio, donde aparecen el establecimiento, su municipio, la resolución y la fecha de vencimiento.</p></details>
       </div>
     </section>
 
-    <section class="band-cta card st-cta"><div><h3 style="margin:0">¿Su establecimiento está cerca del 80 %?</h3><p class="muted" style="margin:6px 0 0">Diligencie la cartilla en 15 minutos y sepa cuánto le falta.</p></div><a class="btn" href="#evaluar">Autoevaluarme</a></section>
+    <section class="band-cta card st-cta"><div><h3 style="margin:0">¿En qué categoría está su negocio?</h3><p class="muted" style="margin:6px 0 0">Diligencie la cartilla en 15 minutos y conozca su categoría preliminar.</p></div><a class="btn" href="#evaluar">Autoevaluarme</a></section>
   </div>
 </div>
 <div id="v-observatorio" data-view hidden>
@@ -792,7 +843,7 @@ footer a{color:var(--leaf-bright)}
     <span class="corpo-badge"><img src="img/corpocaldas.png" alt="Corpocaldas" width="82" height="56"></span>
     <span class="eyebrow">Quiénes somos</span>
     <h1>El Observatorio</h1>
-    <p>Quién lo impulsa, cómo se gobierna, en qué va su hoja de ruta y hacia dónde se dirige: el Sello Turismo Sostenible Caldas, desde 2027.</p>
+    <p>Quién lo impulsa, cómo se gobierna, en qué va su hoja de ruta y hacia dónde se dirige: la categorización ambiental turística de Caldas, desde 2027.</p>
   </div></div>
   <div class="wrap obs-body">
     <section class="obs-intro">
@@ -828,12 +879,12 @@ footer a{color:var(--leaf-bright)}
     </section>
 
     <section class="obs-sec" aria-labelledby="h-sello">
-      <div class="obs-h"><span class="eyebrow">Hacia dónde va</span><h2 id="h-sello">Del autodiagnóstico al Sello Turismo Sostenible Caldas</h2><p class="muted">Desde 2027, el Observatorio será la base del sello que otorgará la Dirección General de Corpocaldas a quienes alcancen el 80 % verificado. <a href="#sello">Conozca el sello →</a></p></div>
+      <div class="obs-h"><span class="eyebrow">Hacia dónde va</span><h2 id="h-sello">Del autodiagnóstico a la categorización ambiental</h2><p class="muted">Desde 2027, el Observatorio será la base de la categorización ambiental que asignará la Dirección General de Corpocaldas, articulada con la marca Caldas es Natural. <a href="#sello">Conozca la categorización →</a></p></div>
       <div class="sello-path">
         <div><b>1</b><strong>Autodiagnóstico</strong><span>La empresa responde la cartilla y obtiene su nivel y su plan de acción.</span></div>
         <div><b>2</b><strong>Mejora en 6 meses</strong><span>Aplica sus 3 acciones y repite la cartilla para medir el avance.</span></div>
-        <div><b>3</b><strong>Verificación</strong><span>Corpocaldas visita y revisa las evidencias de quienes alcanzan el 80 % o más.</span></div>
-        <div><b>4</b><strong>Sello 2027</strong><span>La Dirección General lo otorga por resolución, con código QR para el turista.</span></div>
+        <div><b>3</b><strong>Verificación</strong><span>Corpocaldas visita y revisa las evidencias del prestador.</span></div>
+        <div><b>4</b><strong>Categoría 2027</strong><span>La Dirección General la asigna por resolución; desde 80 %, con distintivo y código QR.</span></div>
       </div>
     </section>
 
@@ -1064,7 +1115,7 @@ footer a{color:var(--leaf-bright)}
         <button type="button" data-c="sis" aria-pressed="false">Sismo 2026</button>
         <button type="button" data-c="vol" aria-pressed="false">Volcán Ruiz</button>
         <button type="button" data-c="rnt" aria-pressed="false" id="mpRntBtn" hidden>Prestadores RNT</button>
-        <button type="button" data-c="sel" aria-pressed="false">Sello 2027</button>
+        <button type="button" data-c="sel" aria-pressed="false">Categorización 2027</button>
         <button type="button" data-c="hv" aria-pressed="false">Huella Verde</button>
       </div></div>
       <div class="mp">
@@ -1077,7 +1128,7 @@ footer a{color:var(--leaf-bright)}
       <div class="mp-next">
         <div class="card"><span class="soon">Fase 2 · próximamente</span><h3 style="margin:0">Para cada establecimiento</h3><ul>
           <li><b>Informe personal descargable</b>: su puntaje, cómo está frente al promedio de su municipio y las tres acciones que más le subirían el nivel.</li>
-          <li><b>Sello Turismo Sostenible Caldas (2027)</b>, verificable con código QR para que el turista lo confirme en el Observatorio. <a href="#sello">Ver cómo funciona</a></li>
+          <li><b>Categorización ambiental turística (2027)</b>, con distintivo verificable con código QR para que el turista lo confirme en el Observatorio. <a href="#sello">Ver cómo funciona</a></li>
           <li><b>Primer reporte consolidado de turismo sostenible de Caldas 2026.</b></li></ul></div>
         <div class="card"><span class="soon">Fase 3 · próximamente</span><h3 style="margin:0">Para el visitante y los investigadores</h3><ul>
           <li><b>Alertas para el turista</b>: nivel de actividad del volcán Nevado del Ruiz y estado de vías y senderos.</li>
@@ -1728,13 +1779,13 @@ function selloOtorgado(r){return(SELLO.otorgados||[]).find(o=>norm(o.entidad)===
 function candidatos(){return records.filter(r=>r.instrumento==="E"&&score(r).total>=SU)}
 function modDebil(sc){return MODS.map(k=>[k,sc.mods[k].pct]).sort((a,b)=>a[1]-b[1])[0]}
 function selloBox(r,sc){const o=selloOtorgado(r),f=Math.max(0,SU-sc.total);
-  if(o)return`<div class="st-box ok"><span class="eyebrow">Sello Turismo Sostenible Caldas</span><strong>Sello otorgado · ${esc(o.resolucion||"")}</strong><span>Vigente hasta ${esc(o.vence||"")}.</span></div>`;
-  if(f===0)return`<div class="st-box ok"><span class="eyebrow">Sello Turismo Sostenible Caldas · 2027</span><strong>Con ${fmt(sc.total)} puntos, ya cumple el 80 % para aspirar al sello</strong><span>El siguiente paso, cuando abra la convocatoria en 2027, es la verificación en campo de Corpocaldas. <a href="#sello">Cómo funciona →</a></span></div>`;
+  if(o)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental</span><strong>Distintivo otorgado · ${esc(o.resolucion||"")}</strong><span>Vigente hasta ${esc(o.vence||"")}.</span></div>`;
+  if(f===0)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Con ${fmt(sc.total)} puntos, ya cumple el 80 % para aspirar al distintivo</strong><span>El siguiente paso, cuando abra la convocatoria en 2027, es la verificación en campo de Corpocaldas. <a href="#sello">Cómo funciona →</a></span></div>`;
   const [k,pct]=modDebil(sc),nm=(INSTR.E.modulos.find(m=>m.k===k)||{}).t||k;
-  return`<div class="st-box"><span class="eyebrow">Sello Turismo Sostenible Caldas · 2027</span><strong>Le faltan ${fmt(f)} puntos para el 80 % que exige el sello</strong><span>Su módulo con más margen de mejora es <b>${esc(nm)}</b> (${fmt(pct)} %). Aplique las acciones recomendadas y vuelva a diligenciar la cartilla. <a href="#sello">Cómo funciona →</a></span></div>`}
+  return`<div class="st-box"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Le faltan ${fmt(f)} puntos para el 80 % que da el distintivo</strong><span>Su módulo con más margen de mejora es <b>${esc(nm)}</b> (${fmt(pct)} %). Aplique las acciones recomendadas y vuelva a diligenciar la cartilla. <a href="#sello">Cómo funciona →</a></span></div>`}
 function renderSello(){const k=document.getElementById("stKpis");if(!k||mode==="loading")return;
   const E=records.filter(r=>r.instrumento==="E"),C=candidatos(),O=SELLO.otorgados||[],cerca=E.filter(r=>{const t=score(r).total;return t>=60&&t<SU}).length;
-  k.innerHTML=[["Cartillas",E.length,"de establecimientos turísticos"],["Candidatos",C.length,`con ${SU} % o más, por verificar`],["Cerca del umbral",cerca,`entre 60 % y ${SU} %`],["Sellos otorgados",O.length,O.length?"vigentes":"la entrega empieza en 2027"]].map(([t,b,s])=>`<div class="kpi"><span>${t}</span><b class="num">${b}</b><small>${s}</small></div>`).join("");
+  k.innerHTML=[["Cartillas",E.length,"de establecimientos turísticos"],["Candidatos",C.length,`con ${SU} % o más, por verificar`],["Cerca del umbral",cerca,`entre 60 % y ${SU} %`],["Distintivos otorgados",O.length,O.length?"vigentes":"la entrega empieza en 2027"]].map(([t,b,s])=>`<div class="kpi"><span>${t}</span><b class="num">${b}</b><small>${s}</small></div>`).join("");
   const pub=E.filter(enMuro).sort((a,b)=>score(b).total-score(a).total);
   document.getElementById("stCands").innerHTML=pub.length?`<p class="muted" style="margin:0 0 10px;font-size:14px">Establecimientos que autorizaron publicar su nombre. La barra muestra su puntaje frente al umbral del ${SU} %.</p>`+pub.map(r=>{const sc=score(r),ok=sc.total>=SU;return`<div class="st-c${ok?" ok":""}"><div><strong>${esc(r.entidad)}</strong><span>${esc(String(r.municipio||"").split(/[·,(]/)[0])}</span></div><div class="st-bar" role="img" aria-label="${fmt(sc.total)} de 100; umbral ${SU}"><i style="width:${sc.total}%"></i><em style="left:${SU}%"></em></div><b class="num">${fmt(sc.total)}</b><span class="st-tag">${ok?"Candidato":"Le faltan "+fmt(SU-sc.total)}</span></div>`}).join(""):`<p class="muted">Aún no hay establecimientos que hayan autorizado publicar su nombre.</p>`}
 function renderAll(){const h=(location.hash||"#inicio").slice(1);if(h==="inicio"||h==="")renderHome();if(h==="observatorio")renderObs();if(h==="sello")renderSello();if(h==="resultados")renderResults();if(h==="graficos")renderCharts();if(h==="mapa")renderMapa()}
@@ -1781,7 +1832,7 @@ function mpValor(x){
   if(MP.capa==="sis")return x.viv==null?"Sin dato EDAN":fmt(x.viv)+" viviendas afectadas por el sismo";
   if(MP.capa==="vol")return x.vol[1];
   if(MP.capa==="rnt")return x.rnt?fmt(x.rnt.total)+" prestadores con RNT activo":"Sin prestadores en el corte";
-  if(MP.capa==="sel")return x.sel.length?`${x.sel.length} con sello`:x.cand.length?`${x.cand.length} ${x.cand.length===1?"candidato":"candidatos"} al sello (80 % o más, por verificar)`:"Sin sellos ni candidatos todavía";
+  if(MP.capa==="sel")return x.sel.length?`${x.sel.length} con distintivo`:x.cand.length?`${x.cand.length} ${x.cand.length===1?"candidato":"candidatos"} al distintivo (80 % o más, por verificar)`:"Sin distintivos ni candidatos todavía";
   return x.ev.length?`${x.ev.length} ${x.ev.length===1?"establecimiento":"establecimientos"} · promedio ${fmt(x.prom)} / 100`:"Aún sin autodiagnósticos";
 }
 function renderMapa(){
@@ -1815,10 +1866,10 @@ function renderMapa(){
   document.getElementById("mp-note").textContent=MP.capa==="atr"?"Color más intenso: más atractivos en el inventario inicial. No mide la importancia turística del municipio, solo lo que el Observatorio ha registrado hasta hoy."
     :MP.capa==="ap"?"Áreas protegidas del inventario de Destino Caldas y el DRMI Estrella Hídrica (2026). Un área que abarca varios municipios aparece en cada uno."
     :MP.capa==="pcc"?"Color: municipios en el Paisaje Cultural Cafetero, patrimonio mundial UNESCO desde 2011 (CONPES 3803 de 2014). Rombo: Pueblos Patrimonio de Colombia (Red Turística de MinCIT)."
-    :MP.capa==="sub"?"Las seis subregiones de Caldas. Sirven para comparar la gestión ambiental del turismo entre territorios y planear la cobertura del piloto y del Sello."
+    :MP.capa==="sub"?"Las seis subregiones de Caldas. Sirven para comparar la gestión ambiental del turismo entre territorios y planear la cobertura del piloto y de la categorización."
     :MP.capa==="vol"?"Mapa de amenaza volcánica del Nevado del Ruiz (Servicio Geológico Colombiano, 3.ª versión, 2015). Las zonas de amenaza son sectores rurales, sobre todo cauces de ríos y quebradas, no el municipio completo. Antes de visitar la alta montaña, consulte el nivel de actividad vigente en sgc.gov.co."
     :MP.capa==="rnt"?`Prestadores de servicios turísticos con Registro Nacional de Turismo activo (${(window.OBS_RNT&&window.OBS_RNT.fuente)||"CITUR"}, corte ${(window.OBS_RNT&&window.OBS_RNT.corte)||""}).`
-    :MP.capa==="sel"?"Sello Turismo Sostenible Caldas, desde 2027. Círculo con borde: establecimientos con 80 % o más en la cartilla, candidatos que aún deben ser verificados por Corpocaldas. Círculo relleno y municipio coloreado: sellos ya otorgados."
+    :MP.capa==="sel"?"Categorización ambiental turística, desde 2027. Círculo con borde: establecimientos con 80 % o más en la cartilla, candidatos que aún deben ser verificados por Corpocaldas. Círculo relleno y municipio coloreado: distintivos ya otorgados."
     :MP.capa==="sis"?"Viviendas afectadas por el sismo del 10 de agosto de 2026 (EDAN, corte 14 de septiembre). Muestra dónde la reactivación turística es más urgente; no mide daños en atractivos ni en establecimientos turísticos."
     :"Color: nivel del puntaje promedio de los establecimientos del municipio. Círculo: cuántos han diligenciado la cartilla Huella Verde.";
 }
@@ -1832,7 +1883,7 @@ function mpLeyenda(D){
     h+=`<h3 style="margin:16px 0 0;font-size:15px">Atractivos y cartillas por subregión</h3><table class="mp-tb"><thead><tr><th>Subregión</th><th>Atractivos</th><th>Cartillas</th></tr></thead><tbody>${ag.map(([n,a,e],i)=>`<tr><td><i style="background:var(--sr${i+1})"></i>${n}</td><td class="num">${a}</td><td class="num">${e}</td></tr>`).join("")}</tbody></table>`}
   else if(MP.capa==="vol"){const c=k=>D.filter(x=>x.vol[0]===k).length;h=`<h3 style="margin:0">Amenaza volcánica · Nevado del Ruiz</h3><div class="mp-lg">${it(MP_VC[3],`Alta por lahares y por ceniza · ${c(3)}`)}${it(MP_VC[2],`Alta por lahares, media por ceniza · ${c(2)}`)}${it(MP_VC[1],`Alta por lahares o media por ceniza · ${c(1)}`)}${it(MP_VC[0],`Sin zonas altas o medias · ${c(0)}`)}</div><a class="btn small ghost" href="https://www2.sgc.gov.co/sgc/volcanes/VolcanNevadoRuiz/Paginas/Mapa-amenaza.aspx" target="_blank" rel="noopener" style="margin-top:12px">Mapa oficial del SGC</a>`}
   else if(MP.capa==="rnt"){h=`<h3 style="margin:0">Prestadores con RNT activo</h3><div class="mp-lg">${it("var(--nod)","Ninguno")}${it(MP_SEQ[1],"1 a 9")}${it(MP_SEQ[2],"10 a 49")}${it(MP_SEQ[3],"50 a 149")}${it(MP_SEQ[4],"150 o más")}</div>`;rk=D.filter(x=>x.rnt).sort((a,b)=>b.rnt.total-a.rnt.total).slice(0,6).map(x=>[x,fmt(x.rnt.total),"prestadores"]);h+=`<h3 style="margin:16px 0 0;font-size:15px">Con más prestadores</h3>`}
-  else if(MP.capa==="sel"){const ns=D.reduce((a,x)=>a+x.sel.length,0),nc=D.reduce((a,x)=>a+x.cand.length,0);h=`<h3 style="margin:0">Sello Turismo Sostenible Caldas</h3><div class="mp-lg"><div><i class="bk"></i><span>Sellos otorgados · ${ns}</span></div><div><i class="bk cand"></i><span>Candidatos por verificar · ${nc}</span></div></div><p class="muted" style="margin:10px 0 0;font-size:14px">${ns?"":"La entrega de sellos empieza en 2027. "}Se otorga con el 80 % o más verificado en la cartilla Huella Verde.</p><a class="btn small" href="#sello" style="margin-top:10px">Conocer el sello</a>`}
+  else if(MP.capa==="sel"){const ns=D.reduce((a,x)=>a+x.sel.length,0),nc=D.reduce((a,x)=>a+x.cand.length,0);h=`<h3 style="margin:0">Categorización ambiental · distintivo</h3><div class="mp-lg"><div><i class="bk"></i><span>Distintivos otorgados · ${ns}</span></div><div><i class="bk cand"></i><span>Candidatos por verificar · ${nc}</span></div></div><p class="muted" style="margin:10px 0 0;font-size:14px">${ns?"":"La entrega de categorías y distintivos empieza en 2027. "}El distintivo se otorga con el 80 % o más verificado en la cartilla Huella Verde.</p><a class="btn small" href="#sello" style="margin-top:10px">Conocer la categorización</a>`}
   else if(MP.capa==="sis"){const tot=D.reduce((a,x)=>a+(x.viv||0),0);h=`<h3 style="margin:0">Viviendas afectadas · sismo 2026</h3><p class="muted" style="margin:4px 0 0;font-size:14px"><b class="num">${fmt(tot)}</b> en Caldas (EDAN, 14-sep-2026)</p><div class="mp-lg">${it(MP_SM[0],"Menos de 100")}${it(MP_SM[1],"100 a 299")}${it(MP_SM[2],"300 a 599")}${it(MP_SM[3],"600 a 999")}${it(MP_SM[4],"1.000 o más")}</div>`;
     rk=[...D].sort((a,b)=>(b.viv||0)-(a.viv||0)).slice(0,6).map(x=>[x,fmt(x.viv),"viviendas"]);h+=`<h3 style="margin:16px 0 0;font-size:15px">Más afectados</h3>`}
   else{h=`<h3 style="margin:0">Nivel Huella Verde promedio</h3><div class="mp-lg">${INSTR.E.niveles.map((n,i)=>it(LV_COLORS[i],`${n} · ${LV_RANGES[i]}`)).join("")}${it("var(--nod)","Aún sin autodiagnósticos")}</div>`;
@@ -1846,7 +1897,7 @@ function mpDetalle(D){
   const pcc=[x.pcc==="p"?"Paisaje Cultural Cafetero · área principal":x.pcc==="i"?"Paisaje Cultural Cafetero · zona de influencia":"",x.pp?"Pueblo Patrimonio de Colombia":""].filter(Boolean).join(" · ");
   const vol=x.vol[0]?`<h4>Volcán Nevado del Ruiz</h4><p style="margin:0;font-size:14px">${esc(x.vol[1])} · SGC, 2015</p>`:"";
   const rnt=x.rnt?`<h4>Prestadores con RNT</h4><p style="margin:0;font-size:14px"><b class="num">${fmt(x.rnt.total)}</b> con registro activo</p>`:"";
-  const sel=x.sel.length?`<h4>Sello Turismo Sostenible</h4><ul>${x.sel.map(o=>`<li><span>${esc(o.entidad)}</span><span class="mp-tag">Sello ${esc(String(o.fecha||"").slice(0,4))}</span></li>`).join("")}</ul>`:"";
+  const sel=x.sel.length?`<h4>Distintivo Turismo Sostenible Caldas</h4><ul>${x.sel.map(o=>`<li><span>${esc(o.entidad)}</span><span class="mp-tag">Distintivo ${esc(String(o.fecha||"").slice(0,4))}</span></li>`).join("")}</ul>`:"";
   const sis=x.viv!=null?`<h4>Sismo 2026</h4><p style="margin:0;font-size:14px"><b class="num">${fmt(x.viv)}</b> viviendas afectadas (EDAN, 14-sep-2026)</p>`:"";
   const atr=x.atr.length?`<ul>${x.atr.map(([n,t])=>`<li><span>${esc(n)}</span><span class="mp-tag ${t}">${t==="n"?"Naturaleza":"Cultura"}</span></li>`).join("")}</ul>`:`<p class="muted" style="margin:0;font-size:14px">Aún sin atractivos en el inventario.</p>`;
   const ap=x.ap.length?`<ul>${x.ap.map(([n,c,ha])=>`<li><span>${esc(n)}</span><span class="mp-tag" title="${esc(AP_CAT[c]||c)}">${ha?fmt(ha)+" ha":esc(c)}</span></li>`).join("")}</ul>`:`<p class="muted" style="margin:0;font-size:14px">Ninguna en el inventario inicial.</p>`;
