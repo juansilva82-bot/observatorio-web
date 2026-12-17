@@ -279,6 +279,8 @@ textarea{min-height:64px;resize:vertical}
 .score-big{font:800 56px/1 var(--display);color:var(--blue)}
 .lvl{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .lvl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
+.lvl.hm::before{display:none}.cat-m{display:inline-flex;gap:1px;align-items:flex-end;color:var(--c,var(--forest));line-height:0}.cat-m svg{display:block}
+.cat-tab .cat-m,.muro-lv .cat-m{--c:#3c7a1c}.cat-m{gap:2px}
 .mbars{display:grid;gap:8px}
 .mbar{display:grid;grid-template-columns:22px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px}
 .mbar b{font:800 16px/1 var(--display);color:var(--muted)}
@@ -741,14 +743,14 @@ footer a{color:var(--leaf-bright)}
     </section>
 
     <section class="obs-sec" aria-labelledby="h-catcat">
-      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
+      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">Como las hojas del CST de Costa Rica, cada categoría se reconoce por su número de montañas: de una para Semilla Ambiental a cuatro para Referente Sostenible. El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
       <div class="card scroll" style="padding:0"><table class="cat-tab">
-        <thead><tr><th>Categoría</th><th>Puntaje verificado</th><th>Qué significa</th></tr></thead>
+        <thead><tr><th>Categoría</th><th>Símbolo</th><th>Puntaje verificado</th><th>Qué significa</th></tr></thead>
         <tbody>
-          <tr><td><i style="--c:var(--lv0)"></i>Semilla Ambiental</td><td>0 a 29 %</td><td>Empieza su gestión ambiental. Recibe un plan de mejora y acompañamiento.</td></tr>
-          <tr><td><i style="--c:var(--lv1)"></i>En Camino Verde</td><td>30 a 59 %</td><td>Tiene prácticas iniciadas que aún debe consolidar y documentar.</td></tr>
-          <tr><td><i style="--c:var(--lv2)"></i>Líder Ambiental</td><td>60 a 84 %</td><td>Gestión sólida en la mayoría de los módulos. Desde 80 %, recibe el distintivo.</td></tr>
-          <tr><td><i style="--c:var(--lv3)"></i>Referente Sostenible</td><td>85 a 100 %</td><td>Gestión ejemplar, con distintivo, y referente para otros prestadores del departamento.</td></tr>
+          <tr><td><i style="--c:var(--lv0)"></i>Semilla Ambiental</td><td data-cat="0" style="white-space:nowrap"></td><td>0 a 29 %</td><td>Empieza su gestión ambiental. Recibe un plan de mejora y acompañamiento.</td></tr>
+          <tr><td><i style="--c:var(--lv1)"></i>En Camino Verde</td><td data-cat="1" style="white-space:nowrap"></td><td>30 a 59 %</td><td>Tiene prácticas iniciadas que aún debe consolidar y documentar.</td></tr>
+          <tr><td><i style="--c:var(--lv2)"></i>Líder Ambiental</td><td data-cat="2" style="white-space:nowrap"></td><td>60 a 84 %</td><td>Gestión sólida en la mayoría de los módulos. Desde 80 %, recibe el distintivo.</td></tr>
+          <tr><td><i style="--c:var(--lv3)"></i>Referente Sostenible</td><td data-cat="3" style="white-space:nowrap"></td><td>85 a 100 %</td><td>Gestión ejemplar, con distintivo, y referente para otros prestadores del departamento.</td></tr>
         </tbody></table></div>
     </section>
 
@@ -766,7 +768,7 @@ footer a{color:var(--leaf-bright)}
         <div class="card"><h3 style="margin:0">Lo que Caldas toma del modelo</h3>
           <ul>
             <li><b>Criterios por tipo de prestador.</b> Un hotel, un operador y un guía no se miden igual.</li>
-            <li><b>Categorías, no solo un sello.</b> Todos los prestadores tienen una categoría y una ruta para subir.</li>
+            <li><b>Categorías, no solo un sello.</b> Todos los prestadores tienen una categoría y una ruta para subir. Costa Rica la mostraba con hojas; Caldas, con montañas.</li>
             <li><b>Verificación pública.</b> La autoridad ambiental verifica y el resultado se publica.</li>
             <li><b>Unido a la marca del destino.</b> En Costa Rica, 92 empresas con CST llevan además el distintivo de la marca país esencial COSTA RICA.</li>
           </ul>
@@ -1430,7 +1432,11 @@ function atFilter(f){
 document.getElementById("v-atractivos").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;atFilter(b.dataset.at);if(b.classList.contains("at-tile"))document.getElementById("atFilter").scrollIntoView({behavior:"smooth",block:"start"})});
 /* ---------- utils ---------- */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const lvlChip=(ins,l)=>`<span class="lvl" style="--c:${LV_COLORS[l]}">${esc(ins.niveles[l])}</span>`;
+/* Símbolo de la categorización ambiental: montañas (1 a 4 según la categoría). Para cambiar a gota de agua, reemplace CAT_SVG. */
+const CAT_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 22 12 3l10.5 19z" fill="currentColor"/><path d="M12 3 8.4 9.6l2-.9L12 10.4l1.6-1.7 2 .9z" fill="#fff"/></svg>';
+const CAT_NAME="montaña",CAT_PLURAL="montañas";
+function catMarks(l,px){px=px||16;return `<span class="cat-m" role="img" aria-label="${l+1} ${l?CAT_PLURAL:CAT_NAME}">${CAT_SVG.replace("<svg ",`<svg width="${px}" height="${px}" `).repeat(l+1)}</span>`}
+const lvlChip=(ins,l)=>ins.id==="E"?`<span class="lvl hm" style="--c:${LV_COLORS[l]}">${catMarks(l,15)}${esc(ins.niveles[l])}</span>`:`<span class="lvl" style="--c:${LV_COLORS[l]}">${esc(ins.niveles[l])}</span>`;
 
 /* ---------- inicio: instrument cards ---------- */
 function renderInstrCards(){
@@ -1505,7 +1511,7 @@ let draftT;
 function liveUpdate(){
   const rec=readForm(),ins=INSTR[cur],sc=score(rec);
   document.getElementById("liveScore").textContent=fmt(sc.total);
-  const lv=document.getElementById("liveLvl");lv.textContent=ins.niveles[sc.level];lv.style.setProperty("--c",LV_COLORS[sc.level]);
+  const lv=document.getElementById("liveLvl");lv.innerHTML=(cur==="E"?catMarks(sc.level,15)+" ":"")+esc(ins.niveles[sc.level]);lv.style.setProperty("--c",LV_COLORS[sc.level]);
   document.getElementById("liveBars").innerHTML=ins.modulos.map(m=>`<div class="mbar"><b>${m.k}</b><div class="track" title="${esc(m.t)}"><i style="width:${sc.mods[m.k].pct}%"></i></div><span class="num">${sc.mods[m.k].sub}/10</span></div>`).join("");
   document.getElementById("liveProg").textContent=`${sc.answered} de 30 preguntas respondidas${sc.downgraded?` · ${sc.downgraded} sin soporte (cuentan 1)`:""}`;
   const plan=planOf(ins,rec.tipo)[sc.level];const weak=ins.modulos.map(m=>({k:m.k,p:sc.mods[m.k].pct})).sort((a,b)=>a.p-b.p).slice(0,3);
@@ -1750,7 +1756,7 @@ function renderHome(){
       <a class="btn small" href="#graficos">Ver el tablero</a></div>`;
   const M=records.filter(enMuro).sort((a,b)=>score(b).total-score(a).total);
   document.getElementById("muro").innerHTML=M.length?M.map(r=>{const s=score(r),ins=INSTR[r.instrumento];return`<div class="muro-i l${s.level}" style="--c:${LV_COLORS[s.level]}">
-      <span class="muro-lv">${esc(ins.niveles[s.level])}</span><strong>${esc(r.entidad)}</strong><span>${esc([r.tipo,r.municipio].filter(Boolean).join(" · "))}</span>
+      <span class="muro-lv">${r.instrumento==="E"?catMarks(s.level,14)+" ":""}${esc(ins.niveles[s.level])}</span><strong>${esc(r.entidad)}</strong><span>${esc([r.tipo,r.municipio].filter(Boolean).join(" · "))}</span>
       <small>${r.instrumento==="T"?"Huella Verde Territorial":"Huella Verde"}${r.fecha?" · "+esc(r.fecha):""}</small></div>`}).join("")
     +`<a class="muro-i add" href="#evaluar"><strong>¿Su establecimiento aún no está?</strong><span>Diligencie la cartilla y autorice aparecer aquí.</span></a>`
     :`<div class="empty"><strong>Aún no hay entidades en el muro.</strong><a class="btn small" href="#evaluar">Sea el primero</a></div>`;
@@ -1783,7 +1789,7 @@ function selloBox(r,sc){const o=selloOtorgado(r),f=Math.max(0,SU-sc.total);
   if(f===0)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Con ${fmt(sc.total)} puntos, ya cumple el 80 % para aspirar al distintivo</strong><span>El siguiente paso, cuando abra la convocatoria en 2027, es la verificación en campo de Corpocaldas. <a href="#sello">Cómo funciona →</a></span></div>`;
   const [k,pct]=modDebil(sc),nm=(INSTR.E.modulos.find(m=>m.k===k)||{}).t||k;
   return`<div class="st-box"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Le faltan ${fmt(f)} puntos para el 80 % que da el distintivo</strong><span>Su módulo con más margen de mejora es <b>${esc(nm)}</b> (${fmt(pct)} %). Aplique las acciones recomendadas y vuelva a diligenciar la cartilla. <a href="#sello">Cómo funciona →</a></span></div>`}
-function renderSello(){const k=document.getElementById("stKpis");if(!k||mode==="loading")return;
+function renderSello(){document.querySelectorAll("[data-cat]").forEach(td=>{if(!td.innerHTML)td.innerHTML=catMarks(+td.dataset.cat,22)});const k=document.getElementById("stKpis");if(!k||mode==="loading")return;
   const E=records.filter(r=>r.instrumento==="E"),C=candidatos(),O=SELLO.otorgados||[],cerca=E.filter(r=>{const t=score(r).total;return t>=60&&t<SU}).length;
   k.innerHTML=[["Cartillas",E.length,"de establecimientos turísticos"],["Candidatos",C.length,`con ${SU} % o más, por verificar`],["Cerca del umbral",cerca,`entre 60 % y ${SU} %`],["Distintivos otorgados",O.length,O.length?"vigentes":"la entrega empieza en 2027"]].map(([t,b,s])=>`<div class="kpi"><span>${t}</span><b class="num">${b}</b><small>${s}</small></div>`).join("");
   const pub=E.filter(enMuro).sort((a,b)=>score(b).total-score(a).total);
