@@ -196,6 +196,10 @@ section.band.alt{background:var(--surface)}
 .st-home{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;border-left:6px solid var(--leaf)}
 .cat-tab{width:100%;border-collapse:collapse;font-size:15px}.cat-tab th,.cat-tab td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}.cat-tab th{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.cat-tab td:first-child{font-weight:700;white-space:nowrap}.cat-tab i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;background:var(--c)}
 .cat-ref{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;align-items:start}.cat-ref .card{display:grid;gap:10px}.cat-ref ul{margin:0;padding-left:20px;display:grid;gap:8px}.cat-ref small{color:var(--muted)}.cat-ref small a{color:inherit}
+.gg-lema{margin:0;font:700 22px/1.3 var(--display);color:#3c7a1c}
+.gg-ruta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}.gg{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:8px;align-content:start;border-top:5px solid #3c7a1c}.gg.top{background:#eef6e8;border-color:#3c7a1c}.gg h3{margin:0;font-size:18px}.gg-t{font-weight:700;font-size:14px;color:#3c7a1c}.gg ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px}.gg-d{min-height:26px}
+.gg-ext{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 10px}.gg-ext .card{display:grid;gap:6px;align-content:start}.gg-ext h3{margin:0;font-size:18px}.gg-ext p{margin:0;font-size:15px;color:var(--muted)}
+@media (max-width:900px){.gg-ruta{grid-template-columns:1fr 1fr}.gg-ext{grid-template-columns:1fr}}@media (max-width:560px){.gg-ruta{grid-template-columns:1fr}}
 .cat-brand{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center}.cat-brand img{width:220px;height:auto;border-radius:14px;background:#fff}.cat-brand ul{margin:0;padding-left:20px;display:grid;gap:8px}
 @media (max-width:900px){.cat-ref,.cat-brand{grid-template-columns:1fr}}
 .st-hero{display:grid;grid-template-columns:240px minmax(0,1fr);gap:28px;align-items:center}
@@ -743,14 +747,14 @@ footer a{color:var(--leaf-bright)}
     </section>
 
     <section class="obs-sec" aria-labelledby="h-catcat">
-      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">Como las hojas del CST de Costa Rica, cada categoría se reconoce por su número de gotas verdes: de una para Semilla Ambiental a cuatro para Referente Sostenible. El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
+      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">Como las hojas del CST de Costa Rica, cada categoría se reconoce por su número de gotas verdes: de una para Semilla Ambiental a cuatro para Referente Sostenible. El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Quien alcanza las cuatro gotas recibe además el gran sello Turismo Sostenible Caldas.</p></div>
       <div class="card scroll" style="padding:0"><table class="cat-tab">
         <thead><tr><th>Categoría</th><th>Símbolo</th><th>Puntaje verificado</th><th>Qué significa</th></tr></thead>
         <tbody>
           <tr><td><i style="--c:var(--lv0)"></i>Semilla Ambiental</td><td data-cat="0" style="white-space:nowrap"></td><td>0 a 29 %</td><td>Empieza su gestión ambiental. Recibe un plan de mejora y acompañamiento.</td></tr>
           <tr><td><i style="--c:var(--lv1)"></i>En Camino Verde</td><td data-cat="1" style="white-space:nowrap"></td><td>30 a 59 %</td><td>Tiene prácticas iniciadas que aún debe consolidar y documentar.</td></tr>
-          <tr><td><i style="--c:var(--lv2)"></i>Líder Ambiental</td><td data-cat="2" style="white-space:nowrap"></td><td>60 a 84 %</td><td>Gestión sólida en la mayoría de los módulos. Desde 80 %, recibe el distintivo.</td></tr>
-          <tr><td><i style="--c:var(--lv3)"></i>Referente Sostenible</td><td data-cat="3" style="white-space:nowrap"></td><td>85 a 100 %</td><td>Gestión ejemplar, con distintivo, y referente para otros prestadores del departamento.</td></tr>
+          <tr><td><i style="--c:var(--lv2)"></i>Líder Ambiental</td><td data-cat="2" style="white-space:nowrap"></td><td>60 a 84 %</td><td>Gestión sólida en la mayoría de los módulos. Está a un paso del gran sello.</td></tr>
+          <tr><td><i style="--c:var(--lv3)"></i>Referente Sostenible</td><td data-cat="3" style="white-space:nowrap"></td><td>85 a 100 %</td><td>Gestión ejemplar. Recibe el gran sello Turismo Sostenible Caldas y es referente para otros prestadores.</td></tr>
         </tbody></table></div>
     </section>
 
@@ -777,20 +781,26 @@ footer a{color:var(--leaf-bright)}
     </section>
 
     <section class="obs-sec" aria-labelledby="h-catcen">
-      <div class="obs-h"><span class="eyebrow">La marca del destino</span><h2 id="h-catcen">Articulada con Caldas es Natural</h2></div>
+      <div class="obs-h"><span class="eyebrow">La marca del destino</span><h2 id="h-catcen">Gota a gota, Caldas es Natural</h2><p class="muted">La marca promete un destino natural; las gotas lo demuestran. Cada gota que gana un prestador abre una puerta de la marca, y la cuarta lo convierte en su cara visible.</p></div>
       <div class="card cat-brand"><img src="img/caldas-es-natural.jpg" width="300" height="168" alt="Logotipo de la marca Caldas es Natural">
-        <div style="display:grid;gap:10px"><p style="margin:0">El desarrollo del sistema local de categorización ambiental se articulará con la marca <b>Caldas es Natural</b>, para que la promesa de un destino natural se respalde con gestión ambiental verificada.</p>
-          <ul>
-            <li>La categoría ambiental será la puerta de entrada de los prestadores a la promoción de la marca.</li>
-            <li>Los prestadores categorizados podrán mostrar su categoría junto a la marca en sus canales y en las ferias.</li>
-            <li>El Observatorio publicará cuántos prestadores categorizados tiene cada municipio, como indicador de la marca.</li>
-          </ul>
-          <p class="muted" style="margin:0;font-size:14px">Las condiciones de uso conjunto se definirán con la Gobernación de Caldas y Corpocaldas en el reglamento de 2027.</p></div>
+        <div style="display:grid;gap:10px"><p class="gg-lema">«En Caldas, lo natural se cuida gota a gota.»</p><p style="margin:0">El sistema local de categorización ambiental será el respaldo verificable de la marca <b>Caldas es Natural</b>: el turista que ve el logo sabe que detrás hay gestión ambiental medida y publicada en el Observatorio.</p></div>
       </div>
+      <div class="gg-ruta">
+        <article class="gg"><div class="gg-d" data-cat="0"></div><h3>Semilla Ambiental</h3><span class="gg-t">Comprometido con Caldas es Natural</span><ul><li>Aparece en el mapa del Observatorio con su gota.</li><li>Recibe su plan de mejora y acompañamiento de Corpocaldas.</li><li>Calcomanía «Comprometido con Caldas es Natural» para su puerta.</li></ul></article>
+        <article class="gg"><div class="gg-d" data-cat="1"></div><h3>En Camino Verde</h3><span class="gg-t">Aliado Caldas es Natural</span><ul><li>Puede usar el logo de la marca con sus dos gotas en redes y en su punto de venta.</li><li>Entra al directorio de prestadores de la marca.</li><li>Talleres con otros aliados para subir de gota.</li></ul></article>
+        <article class="gg"><div class="gg-d" data-cat="2"></div><h3>Líder Ambiental</h3><span class="gg-t">Anfitrión Caldas es Natural</span><ul><li>Es invitado a las ferias, ruedas de negocio y viajes de familiarización de la marca.</li><li>Sus experiencias se incluyen en las rutas y campañas de Caldas es Natural.</li><li>Prioridad en convocatorias y estímulos.</li></ul></article>
+        <article class="gg top"><div class="gg-d" data-cat="3"></div><h3>Referente Sostenible</h3><span class="gg-t">Gran sello · Embajador Caldas es Natural</span><ul><li>Recibe el gran sello Turismo Sostenible Caldas, con código QR.</li><li>Es protagonista de la campaña de la marca: su historia, su foto, su voz.</li><li>Acompaña como mentor a prestadores con menos gotas.</li></ul></article>
+      </div>
+      <div class="gg-ext">
+        <div class="card"><span class="eyebrow">El turista elige por gotas</span><h3>Busque las gotas</h3><p>En el mapa del Observatorio y en la web de la marca, el turista filtra por número de gotas. El QR de cada calcomanía muestra la categoría vigente en el Observatorio.</p></div>
+        <div class="card"><span class="eyebrow">Los municipios también suman</span><h3>Municipio Caldas es Natural</h3><p>Cada municipio acumula las gotas de sus prestadores. Los que tengan más prestadores categorizados y cumplan su Huella Verde Territorial lideran la promoción del año siguiente.</p></div>
+        <div class="card"><span class="eyebrow">Una cita anual</span><h3>La Noche de las Cuatro Gotas</h3><p>Acto público en el que la Gobernación y Corpocaldas entregan los grandes sellos, reconocen al municipio con más gotas y lanzan la campaña del año con los nuevos embajadores.</p></div>
+      </div>
+      <p class="muted" style="font-size:14px;margin:0">Propuesta para concertar con la Gobernación de Caldas, dueña de la marca, y con Corpocaldas. Las condiciones de uso se fijarán en el reglamento de 2027.</p>
     </section>
 
     <section class="obs-sec st-live" aria-labelledby="h-stlive">
-      <div class="obs-h"><span class="eyebrow">Hoy</span><h2 id="h-stlive">¿Quiénes podrían recibir el distintivo?</h2><p class="muted">Se calcula en vivo con las cartillas diligenciadas en el Observatorio. Ser candidato no es tener la categoría confirmada: falta la verificación de Corpocaldas.</p></div>
+      <div class="obs-h"><span class="eyebrow">Hoy</span><h2 id="h-stlive">¿Quiénes podrían recibir el gran sello?</h2><p class="muted">Se calcula en vivo con las cartillas diligenciadas en el Observatorio. Ser candidato no es tener la categoría confirmada: falta la verificación de Corpocaldas.</p></div>
       <div class="kpis" id="stKpis"></div>
       <div class="st-cands" id="stCands"></div>
     </section>
@@ -802,7 +812,7 @@ footer a{color:var(--leaf-bright)}
         <li><b>2</b><div><strong>Plan de mejora</strong><span>Aplica las acciones que le propone la cartilla para subir de categoría y la vuelve a diligenciar. Corpocaldas lo acompaña.</span></div></li>
         <li><b>3</b><div><strong>Solicitud de verificación</strong><span>Pide la visita y reúne las evidencias de su tipo de prestador: facturas, registros de residuos o de recorridos, soportes de proveedores y de trabajo con la comunidad.</span></div></li>
         <li><b>4</b><div><strong>Verificación en campo</strong><span>El equipo técnico de Corpocaldas visita al prestador y confirma las respuestas con las evidencias. Si alguna no se sostiene, el puntaje se ajusta.</span></div></li>
-        <li><b>5</b><div><strong>Categorización</strong><span>La Dirección General de Corpocaldas asigna la categoría por resolución. Con 80 % o más, el prestador recibe además el distintivo con código QR y aparece en el mapa y en el muro.</span></div></li>
+        <li><b>5</b><div><strong>Categorización</strong><span>La Dirección General de Corpocaldas asigna la categoría por resolución. Con cuatro gotas (85 % o más), el prestador recibe además el gran sello con código QR y aparece en el mapa y en el muro.</span></div></li>
       </ol>
     </section>
 
@@ -820,7 +830,7 @@ footer a{color:var(--leaf-bright)}
       <ol class="ruta">
         <li class="now"><b>Reglamento de la categorización</b><span>Enero–febrero</span><p>Resolución de la Dirección General con criterios por tipo de prestador, verificación, vigencia, uso del distintivo, articulación con Caldas es Natural y causales de retiro.</p></li>
         <li><b>Lanzamiento y convocatoria</b><span>Marzo</span><p>Presentación pública e invitación a los prestadores turísticos de las seis subregiones.</p></li>
-        <li><b>Primeras verificaciones</b><span>Abril–junio</span><p>Visitas a los primeros prestadores que soliciten su categoría, empezando por quienes tienen 80 % o más.</p></li>
+        <li><b>Primeras verificaciones</b><span>Abril–junio</span><p>Visitas a los primeros prestadores que soliciten su categoría, empezando por quienes tienen cuatro gotas en el autodiagnóstico.</p></li>
         <li><b>Primeras categorías y distintivos</b><span>Julio</span><p>Acto público con la marca Caldas es Natural y publicación en el Observatorio.</p></li>
         <li><b>Balance del primer año</b><span>Diciembre</span><p>Reporte de prestadores categorizados por municipio y de la mejora ambiental lograda, en el reporte anual de turismo sostenible.</p></li>
       </ol>
@@ -830,14 +840,14 @@ footer a{color:var(--leaf-bright)}
       <div class="obs-h"><span class="eyebrow">Preguntas frecuentes</span><h2 id="h-stfaq">Lo que suelen preguntar</h2></div>
       <div class="st-faq">
         <details><summary>¿Quién puede ser categorizado?</summary><p>Los establecimientos y prestadores turísticos de Caldas: hoteles, posadas, fincas, restaurantes, agencias, operadores y guías de turismo. Cada tipo responde las preguntas que corresponden a su actividad. Los municipios tienen su propia cartilla, la Huella Verde Territorial.</p></details>
-        <details><summary>¿Por qué el distintivo se da desde el 80 %?</summary><p>Porque exige una gestión ambiental sólida en los seis módulos de la cartilla, sin pedir la perfección. Es una meta alcanzable con el plan de mejora que entrega la misma cartilla.</p></details>
+        <details><summary>¿Por qué el gran sello es solo para cuatro gotas?</summary><p>Porque distingue a quienes tienen una gestión ambiental ejemplar en los seis módulos, verificada en campo. Las demás categorías también se reconocen con sus gotas y su ruta para subir.</p></details>
         <details><summary>¿Reemplaza las normas técnicas de sostenibilidad?</summary><p>No. Es una categorización regional de Corpocaldas. Las normas técnicas colombianas de sostenibilidad para el turismo (como la NTC 6503 para alojamientos) tienen su propia certificación con organismos acreditados por ONAC. La categorización es un escalón que prepara para llegar a ellas.</p></details>
         <details><summary>¿Se puede bajar de categoría?</summary><p>Sí. Si vence sin renovarse, si en una nueva verificación el puntaje baja o si se usa el distintivo de forma indebida. Las causales quedarán en el reglamento.</p></details>
         <details><summary>¿Cómo sabe el turista que la categoría es real?</summary><p>Cada distintivo tendrá un código QR que lleva a este Observatorio, donde aparecen el establecimiento, su municipio, la resolución y la fecha de vencimiento.</p></details>
       </div>
     </section>
 
-    <section class="band-cta card st-cta"><div><h3 style="margin:0">¿En qué categoría está su negocio?</h3><p class="muted" style="margin:6px 0 0">Diligencie la cartilla en 15 minutos y conozca su categoría preliminar.</p></div><a class="btn" href="#evaluar">Autoevaluarme</a></section>
+    <section class="band-cta card st-cta"><div><h3 style="margin:0">¿Cuántas gotas tiene su negocio?</h3><p class="muted" style="margin:6px 0 0">Diligencie la cartilla en 15 minutos y conozca su categoría preliminar.</p></div><a class="btn" href="#evaluar">Autoevaluarme</a></section>
   </div>
 </div>
 <div id="v-observatorio" data-view hidden>
@@ -886,7 +896,7 @@ footer a{color:var(--leaf-bright)}
         <div><b>1</b><strong>Autodiagnóstico</strong><span>La empresa responde la cartilla y obtiene su nivel y su plan de acción.</span></div>
         <div><b>2</b><strong>Mejora en 6 meses</strong><span>Aplica sus 3 acciones y repite la cartilla para medir el avance.</span></div>
         <div><b>3</b><strong>Verificación</strong><span>Corpocaldas visita y revisa las evidencias del prestador.</span></div>
-        <div><b>4</b><strong>Categoría 2027</strong><span>La Dirección General la asigna por resolución; desde 80 %, con distintivo y código QR.</span></div>
+        <div><b>4</b><strong>Categoría 2027</strong><span>La Dirección General la asigna por resolución; con cuatro gotas, el gran sello con código QR.</span></div>
       </div>
     </section>
 
@@ -1780,18 +1790,18 @@ function practicasHTML(ins,list){
 }
 
 /* ---------- Sello Turismo Sostenible Caldas ---------- */
-const SELLO=window.OBS_SELLO||{umbral:80,otorgados:[]},SU=SELLO.umbral;
+const SELLO=window.OBS_SELLO||{umbral:85,otorgados:[]},SU=SELLO.umbral;
 function selloOtorgado(r){return(SELLO.otorgados||[]).find(o=>norm(o.entidad)===norm(r.entidad))}
 function candidatos(){return records.filter(r=>r.instrumento==="E"&&score(r).total>=SU)}
 function modDebil(sc){return MODS.map(k=>[k,sc.mods[k].pct]).sort((a,b)=>a[1]-b[1])[0]}
 function selloBox(r,sc){const o=selloOtorgado(r),f=Math.max(0,SU-sc.total);
   if(o)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental</span><strong>Distintivo otorgado · ${esc(o.resolucion||"")}</strong><span>Vigente hasta ${esc(o.vence||"")}.</span></div>`;
-  if(f===0)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Con ${fmt(sc.total)} puntos, ya cumple el 80 % para aspirar al distintivo</strong><span>El siguiente paso, cuando abra la convocatoria en 2027, es la verificación en campo de Corpocaldas. <a href="#sello">Cómo funciona →</a></span></div>`;
+  if(f===0)return`<div class="st-box ok"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Con ${fmt(sc.total)} puntos, alcanza las cuatro gotas para aspirar al gran sello</strong><span>El siguiente paso, cuando abra la convocatoria en 2027, es la verificación en campo de Corpocaldas. <a href="#sello">Cómo funciona →</a></span></div>`;
   const [k,pct]=modDebil(sc),nm=(INSTR.E.modulos.find(m=>m.k===k)||{}).t||k;
-  return`<div class="st-box"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Le faltan ${fmt(f)} puntos para el 80 % que da el distintivo</strong><span>Su módulo con más margen de mejora es <b>${esc(nm)}</b> (${fmt(pct)} %). Aplique las acciones recomendadas y vuelva a diligenciar la cartilla. <a href="#sello">Cómo funciona →</a></span></div>`}
-function renderSello(){document.querySelectorAll("[data-cat]").forEach(td=>{if(!td.innerHTML)td.innerHTML=catMarks(+td.dataset.cat,22)});const k=document.getElementById("stKpis");if(!k||mode==="loading")return;
+  return`<div class="st-box"><span class="eyebrow">Categorización ambiental · 2027</span><strong>Le faltan ${fmt(f)} puntos para las cuatro gotas y el gran sello</strong><span>Su módulo con más margen de mejora es <b>${esc(nm)}</b> (${fmt(pct)} %). Aplique las acciones recomendadas y vuelva a diligenciar la cartilla. <a href="#sello">Cómo funciona →</a></span></div>`}
+function renderSello(){document.querySelectorAll("[data-cat]").forEach(td=>{if(!td.innerHTML)td.innerHTML=catMarks(+td.dataset.cat,td.classList.contains("gg-d")?26:22)});const k=document.getElementById("stKpis");if(!k||mode==="loading")return;
   const E=records.filter(r=>r.instrumento==="E"),C=candidatos(),O=SELLO.otorgados||[],cerca=E.filter(r=>{const t=score(r).total;return t>=60&&t<SU}).length;
-  k.innerHTML=[["Cartillas",E.length,"de establecimientos turísticos"],["Candidatos",C.length,`con ${SU} % o más, por verificar`],["Cerca del umbral",cerca,`entre 60 % y ${SU} %`],["Distintivos otorgados",O.length,O.length?"vigentes":"la entrega empieza en 2027"]].map(([t,b,s])=>`<div class="kpi"><span>${t}</span><b class="num">${b}</b><small>${s}</small></div>`).join("");
+  k.innerHTML=[["Cartillas",E.length,"de establecimientos turísticos"],["Candidatos",C.length,`con cuatro gotas, por verificar`],["Con tres gotas",cerca,`a un paso del gran sello`],["Grandes sellos",O.length,O.length?"vigentes":"la entrega empieza en 2027"]].map(([t,b,s])=>`<div class="kpi"><span>${t}</span><b class="num">${b}</b><small>${s}</small></div>`).join("");
   const pub=E.filter(enMuro).sort((a,b)=>score(b).total-score(a).total);
   document.getElementById("stCands").innerHTML=pub.length?`<p class="muted" style="margin:0 0 10px;font-size:14px">Establecimientos que autorizaron publicar su nombre. La barra muestra su puntaje frente al umbral del ${SU} %.</p>`+pub.map(r=>{const sc=score(r),ok=sc.total>=SU;return`<div class="st-c${ok?" ok":""}"><div><strong>${esc(r.entidad)}</strong><span>${esc(String(r.municipio||"").split(/[·,(]/)[0])}</span></div><div class="st-bar" role="img" aria-label="${fmt(sc.total)} de 100; umbral ${SU}"><i style="width:${sc.total}%"></i><em style="left:${SU}%"></em></div><b class="num">${fmt(sc.total)}</b><span class="st-tag">${ok?"Candidato":"Le faltan "+fmt(SU-sc.total)}</span></div>`}).join(""):`<p class="muted">Aún no hay establecimientos que hayan autorizado publicar su nombre.</p>`}
 function renderAll(){const h=(location.hash||"#inicio").slice(1);if(h==="inicio"||h==="")renderHome();if(h==="observatorio")renderObs();if(h==="sello")renderSello();if(h==="resultados")renderResults();if(h==="graficos")renderCharts();if(h==="mapa")renderMapa()}
@@ -1816,7 +1826,7 @@ function mpDatos(){
   const T=window.OBS_TERR||{},G=window.OBS_MAPA,byN={};(window.OBS_MUN||[]).forEach(m=>byN[mpNorm(m.nombre)]=m.dane);
   const ev={},evT={};records.forEach(r=>{const d=byN[mpNorm(String(r.municipio||"").split(/[·,(]/)[0])];if(!d)return;(r.instrumento==="T"?evT:ev)[d]=((r.instrumento==="T"?evT:ev)[d]||[]).concat(r)});
   return (window.OBS_MUN||[]).map(m=>{const t=T[m.nombre]||{atr:[],ap:[],pcc:null},E=ev[m.dane]||[],sc=E.map(r=>score(r).total);
-    return{...m,g:G.m[m.dane],atr:t.atr,ap:t.ap,pcc:t.pcc,pp:MP_PP.includes(m.nombre),viv:MP_EDAN[m.nombre]??null,vol:MP_VOL[m.nombre]||[0,"Sin zonas de amenaza alta o media en el mapa del SGC"],rnt:window.OBS_RNT&&window.OBS_RNT.m?window.OBS_RNT.m[m.nombre]||null:null,sel:(window.OBS_SELLO?.otorgados||[]).filter(o=>mpNorm(o.municipio)===mpNorm(m.nombre)),cand:E.filter(r=>score(r).total>=(window.OBS_SELLO?.umbral||80)),ev:E,evT:evT[m.dane]||[],prom:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null}});
+    return{...m,g:G.m[m.dane],atr:t.atr,ap:t.ap,pcc:t.pcc,pp:MP_PP.includes(m.nombre),viv:MP_EDAN[m.nombre]??null,vol:MP_VOL[m.nombre]||[0,"Sin zonas de amenaza alta o media en el mapa del SGC"],rnt:window.OBS_RNT&&window.OBS_RNT.m?window.OBS_RNT.m[m.nombre]||null:null,sel:(window.OBS_SELLO?.otorgados||[]).filter(o=>mpNorm(o.municipio)===mpNorm(m.nombre)),cand:E.filter(r=>score(r).total>=(window.OBS_SELLO?.umbral||85)),ev:E,evT:evT[m.dane]||[],prom:sc.length?sc.reduce((a,b)=>a+b,0)/sc.length:null}});
 }
 function mpClase(v,c){let i=0;while(i<c.length&&v>=c[i])i++;return i}
 function mpColor(x){
@@ -1838,7 +1848,7 @@ function mpValor(x){
   if(MP.capa==="sis")return x.viv==null?"Sin dato EDAN":fmt(x.viv)+" viviendas afectadas por el sismo";
   if(MP.capa==="vol")return x.vol[1];
   if(MP.capa==="rnt")return x.rnt?fmt(x.rnt.total)+" prestadores con RNT activo":"Sin prestadores en el corte";
-  if(MP.capa==="sel")return x.sel.length?`${x.sel.length} con distintivo`:x.cand.length?`${x.cand.length} ${x.cand.length===1?"candidato":"candidatos"} al distintivo (80 % o más, por verificar)`:"Sin distintivos ni candidatos todavía";
+  if(MP.capa==="sel")return x.sel.length?`${x.sel.length} con distintivo`:x.cand.length?`${x.cand.length} ${x.cand.length===1?"candidato":"candidatos"} al gran sello (cuatro gotas, por verificar)`:"Sin distintivos ni candidatos todavía";
   return x.ev.length?`${x.ev.length} ${x.ev.length===1?"establecimiento":"establecimientos"} · promedio ${fmt(x.prom)} / 100`:"Aún sin autodiagnósticos";
 }
 function renderMapa(){
@@ -1875,7 +1885,7 @@ function renderMapa(){
     :MP.capa==="sub"?"Las seis subregiones de Caldas. Sirven para comparar la gestión ambiental del turismo entre territorios y planear la cobertura del piloto y de la categorización."
     :MP.capa==="vol"?"Mapa de amenaza volcánica del Nevado del Ruiz (Servicio Geológico Colombiano, 3.ª versión, 2015). Las zonas de amenaza son sectores rurales, sobre todo cauces de ríos y quebradas, no el municipio completo. Antes de visitar la alta montaña, consulte el nivel de actividad vigente en sgc.gov.co."
     :MP.capa==="rnt"?`Prestadores de servicios turísticos con Registro Nacional de Turismo activo (${(window.OBS_RNT&&window.OBS_RNT.fuente)||"CITUR"}, corte ${(window.OBS_RNT&&window.OBS_RNT.corte)||""}).`
-    :MP.capa==="sel"?"Categorización ambiental turística, desde 2027. Círculo con borde: establecimientos con 80 % o más en la cartilla, candidatos que aún deben ser verificados por Corpocaldas. Círculo relleno y municipio coloreado: distintivos ya otorgados."
+    :MP.capa==="sel"?"Categorización ambiental turística, desde 2027. Círculo con borde: establecimientos con cuatro gotas (85 % o más) en la cartilla, candidatos que aún deben ser verificados por Corpocaldas. Círculo relleno y municipio coloreado: distintivos ya otorgados."
     :MP.capa==="sis"?"Viviendas afectadas por el sismo del 10 de agosto de 2026 (EDAN, corte 14 de septiembre). Muestra dónde la reactivación turística es más urgente; no mide daños en atractivos ni en establecimientos turísticos."
     :"Color: nivel del puntaje promedio de los establecimientos del municipio. Círculo: cuántos han diligenciado la cartilla Huella Verde.";
 }
@@ -1889,7 +1899,7 @@ function mpLeyenda(D){
     h+=`<h3 style="margin:16px 0 0;font-size:15px">Atractivos y cartillas por subregión</h3><table class="mp-tb"><thead><tr><th>Subregión</th><th>Atractivos</th><th>Cartillas</th></tr></thead><tbody>${ag.map(([n,a,e],i)=>`<tr><td><i style="background:var(--sr${i+1})"></i>${n}</td><td class="num">${a}</td><td class="num">${e}</td></tr>`).join("")}</tbody></table>`}
   else if(MP.capa==="vol"){const c=k=>D.filter(x=>x.vol[0]===k).length;h=`<h3 style="margin:0">Amenaza volcánica · Nevado del Ruiz</h3><div class="mp-lg">${it(MP_VC[3],`Alta por lahares y por ceniza · ${c(3)}`)}${it(MP_VC[2],`Alta por lahares, media por ceniza · ${c(2)}`)}${it(MP_VC[1],`Alta por lahares o media por ceniza · ${c(1)}`)}${it(MP_VC[0],`Sin zonas altas o medias · ${c(0)}`)}</div><a class="btn small ghost" href="https://www2.sgc.gov.co/sgc/volcanes/VolcanNevadoRuiz/Paginas/Mapa-amenaza.aspx" target="_blank" rel="noopener" style="margin-top:12px">Mapa oficial del SGC</a>`}
   else if(MP.capa==="rnt"){h=`<h3 style="margin:0">Prestadores con RNT activo</h3><div class="mp-lg">${it("var(--nod)","Ninguno")}${it(MP_SEQ[1],"1 a 9")}${it(MP_SEQ[2],"10 a 49")}${it(MP_SEQ[3],"50 a 149")}${it(MP_SEQ[4],"150 o más")}</div>`;rk=D.filter(x=>x.rnt).sort((a,b)=>b.rnt.total-a.rnt.total).slice(0,6).map(x=>[x,fmt(x.rnt.total),"prestadores"]);h+=`<h3 style="margin:16px 0 0;font-size:15px">Con más prestadores</h3>`}
-  else if(MP.capa==="sel"){const ns=D.reduce((a,x)=>a+x.sel.length,0),nc=D.reduce((a,x)=>a+x.cand.length,0);h=`<h3 style="margin:0">Categorización ambiental · distintivo</h3><div class="mp-lg"><div><i class="bk"></i><span>Distintivos otorgados · ${ns}</span></div><div><i class="bk cand"></i><span>Candidatos por verificar · ${nc}</span></div></div><p class="muted" style="margin:10px 0 0;font-size:14px">${ns?"":"La entrega de categorías y distintivos empieza en 2027. "}El distintivo se otorga con el 80 % o más verificado en la cartilla Huella Verde.</p><a class="btn small" href="#sello" style="margin-top:10px">Conocer la categorización</a>`}
+  else if(MP.capa==="sel"){const ns=D.reduce((a,x)=>a+x.sel.length,0),nc=D.reduce((a,x)=>a+x.cand.length,0);h=`<h3 style="margin:0">Categorización ambiental · distintivo</h3><div class="mp-lg"><div><i class="bk"></i><span>Distintivos otorgados · ${ns}</span></div><div><i class="bk cand"></i><span>Candidatos por verificar · ${nc}</span></div></div><p class="muted" style="margin:10px 0 0;font-size:14px">${ns?"":"La entrega de categorías y distintivos empieza en 2027. "}El gran sello se otorga con cuatro gotas (85 % o más) verificadas en la cartilla Huella Verde.</p><a class="btn small" href="#sello" style="margin-top:10px">Conocer la categorización</a>`}
   else if(MP.capa==="sis"){const tot=D.reduce((a,x)=>a+(x.viv||0),0);h=`<h3 style="margin:0">Viviendas afectadas · sismo 2026</h3><p class="muted" style="margin:4px 0 0;font-size:14px"><b class="num">${fmt(tot)}</b> en Caldas (EDAN, 14-sep-2026)</p><div class="mp-lg">${it(MP_SM[0],"Menos de 100")}${it(MP_SM[1],"100 a 299")}${it(MP_SM[2],"300 a 599")}${it(MP_SM[3],"600 a 999")}${it(MP_SM[4],"1.000 o más")}</div>`;
     rk=[...D].sort((a,b)=>(b.viv||0)-(a.viv||0)).slice(0,6).map(x=>[x,fmt(x.viv),"viviendas"]);h+=`<h3 style="margin:16px 0 0;font-size:15px">Más afectados</h3>`}
   else{h=`<h3 style="margin:0">Nivel Huella Verde promedio</h3><div class="mp-lg">${INSTR.E.niveles.map((n,i)=>it(LV_COLORS[i],`${n} · ${LV_RANGES[i]}`)).join("")}${it("var(--nod)","Aún sin autodiagnósticos")}</div>`;
