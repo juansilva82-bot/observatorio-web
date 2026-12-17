@@ -280,7 +280,7 @@ textarea{min-height:64px;resize:vertical}
 .lvl{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;padding:5px 12px 5px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .lvl::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
 .lvl.hm::before{display:none}.cat-m{display:inline-flex;gap:1px;align-items:flex-end;color:var(--c,var(--forest));line-height:0}.cat-m svg{display:block}
-.cat-tab .cat-m,.muro-lv .cat-m{--c:#3c7a1c}.cat-m{gap:2px}
+.cat-m{--c:#3c7a1c}.cat-m{color:#3c7a1c}.cat-m{gap:2px}
 .mbars{display:grid;gap:8px}
 .mbar{display:grid;grid-template-columns:22px minmax(0,1fr) 46px;gap:8px;align-items:center;font-size:14px}
 .mbar b{font:800 16px/1 var(--display);color:var(--muted)}
@@ -743,7 +743,7 @@ footer a{color:var(--leaf-bright)}
     </section>
 
     <section class="obs-sec" aria-labelledby="h-catcat">
-      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">Como las hojas del CST de Costa Rica, cada categoría se reconoce por su número de montañas: de una para Semilla Ambiental a cuatro para Referente Sostenible. El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
+      <div class="obs-h"><span class="eyebrow">Las categorías</span><h2 id="h-catcat">Cuatro categorías, según el puntaje verificado</h2><p class="muted">Como las hojas del CST de Costa Rica, cada categoría se reconoce por su número de gotas verdes: de una para Semilla Ambiental a cuatro para Referente Sostenible. El autodiagnóstico da una categoría preliminar; la verificación de Corpocaldas la confirma. Con 80 % o más verificado, el prestador recibe además el distintivo Turismo Sostenible Caldas.</p></div>
       <div class="card scroll" style="padding:0"><table class="cat-tab">
         <thead><tr><th>Categoría</th><th>Símbolo</th><th>Puntaje verificado</th><th>Qué significa</th></tr></thead>
         <tbody>
@@ -768,7 +768,7 @@ footer a{color:var(--leaf-bright)}
         <div class="card"><h3 style="margin:0">Lo que Caldas toma del modelo</h3>
           <ul>
             <li><b>Criterios por tipo de prestador.</b> Un hotel, un operador y un guía no se miden igual.</li>
-            <li><b>Categorías, no solo un sello.</b> Todos los prestadores tienen una categoría y una ruta para subir. Costa Rica la mostraba con hojas; Caldas, con montañas.</li>
+            <li><b>Categorías, no solo un sello.</b> Todos los prestadores tienen una categoría y una ruta para subir. Costa Rica la mostraba con hojas; Caldas, con gotas verdes.</li>
             <li><b>Verificación pública.</b> La autoridad ambiental verifica y el resultado se publica.</li>
             <li><b>Unido a la marca del destino.</b> En Costa Rica, 92 empresas con CST llevan además el distintivo de la marca país esencial COSTA RICA.</li>
           </ul>
@@ -1432,9 +1432,9 @@ function atFilter(f){
 document.getElementById("v-atractivos").addEventListener("click",e=>{const b=e.target.closest("[data-at]");if(!b)return;atFilter(b.dataset.at);if(b.classList.contains("at-tile"))document.getElementById("atFilter").scrollIntoView({behavior:"smooth",block:"start"})});
 /* ---------- utils ---------- */
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-/* Símbolo de la categorización ambiental: montañas (1 a 4 según la categoría). Para cambiar a gota de agua, reemplace CAT_SVG. */
-const CAT_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 22 12 3l10.5 19z" fill="currentColor"/><path d="M12 3 8.4 9.6l2-.9L12 10.4l1.6-1.7 2 .9z" fill="#fff"/></svg>';
-const CAT_NAME="montaña",CAT_PLURAL="montañas";
+/* Símbolo de la categorización ambiental: gotas verdes (1 a 4 según la categoría). */
+const CAT_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8C9 6.2 4.6 11.4 4.6 15.6a7.4 7.4 0 0 0 14.8 0C19.4 11.4 15 6.2 12 1.8z" fill="currentColor"/><path d="M8.3 15.2c.2 2 1.4 3.3 3.2 3.7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/></svg>';
+const CAT_NAME="gota",CAT_PLURAL="gotas";
 function catMarks(l,px){px=px||16;return `<span class="cat-m" role="img" aria-label="${l+1} ${l?CAT_PLURAL:CAT_NAME}">${CAT_SVG.replace("<svg ",`<svg width="${px}" height="${px}" `).repeat(l+1)}</span>`}
 const lvlChip=(ins,l)=>ins.id==="E"?`<span class="lvl hm" style="--c:${LV_COLORS[l]}">${catMarks(l,15)}${esc(ins.niveles[l])}</span>`:`<span class="lvl" style="--c:${LV_COLORS[l]}">${esc(ins.niveles[l])}</span>`;
 
